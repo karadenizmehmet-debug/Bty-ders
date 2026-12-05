@@ -14,6 +14,10 @@
        Zaman çizelgesinde sıralı parçalar.
    {tur:"cizim", liste:[{ad:"vr",yazi:"Zeynep"},...]}
        Kütüphanedeki çizimler (CIZIM nesnesi), altlarında kısa yazıyla.
+   {tur:"pencere", baslik:"..", govde:"belge|sunum|resim|tarayici|eposta|bloklar|model|video", ...}
+       Program penceresi (kelime işlemci, sunum, görsel/video düzenleme, tarayıcı, e-posta, blok kodlama, YZ modeli).
+   {tur:"agsema", cihazlar:[{ad,tur,bag:"kablo|wifi"}]}
+       Modem ve cihazlardan oluşan ev/okul ağı.
    © Mehmet Karadeniz, 2026-2027
    ============================================================ */
 (function(){
@@ -95,6 +99,10 @@ function sira(g){
 
 /* ---------- ÇİZİM KÜTÜPHANESİ (160x120) ---------- */
 const CIZIM={
+piksel:`<rect x="14" y="14" width="56" height="56" rx="6" fill="#a5d8ff"/><circle cx="52" cy="30" r="9" fill="#ffd43b"/><path d="M14 70l20-26 14 14 22-18v30z" fill="#40c057"/>
+<circle cx="50" cy="52" r="15" fill="none" stroke="#495057" stroke-width="3"/><path d="M61 63l14 12" stroke="#495057" stroke-width="5" stroke-linecap="round"/>
+${(()=>{const R=["#a5d8ff","#74c0fc","#ffd43b","#fab005","#a5d8ff","#74c0fc","#69db7c","#40c057","#40c057","#2f9e44","#69db7c","#40c057","#2f9e44","#2b8a3e","#2f9e44","#69db7c"];let o="";for(let i=0;i<16;i++)o+=`<rect x="${88+(i%4)*15}" y="${26+Math.floor(i/4)*15}" width="15" height="15" fill="${R[i]}" stroke="#fff" stroke-width="1"/>`;return o})()}
+<path d="M66 40l18-10M66 62l18 20" stroke="#868e96" stroke-width="1.5" stroke-dasharray="3 2"/>`,
 saat:`<rect x="62" y="6" width="36" height="22" rx="6" fill="#6c757d"/><rect x="62" y="92" width="36" height="22" rx="6" fill="#6c757d"/>
 <rect x="46" y="22" width="68" height="76" rx="18" fill="#343a40"/><rect x="53" y="29" width="54" height="62" rx="12" fill="#0b1e3a"/>
 <path d="M60 64h9l4-10 6 20 5-14 3 4h13" fill="none" stroke="#ff6b9d" stroke-width="3" stroke-linejoin="round"/>
@@ -276,5 +284,135 @@ function veriseti(g){
   L.map((l,i)=>`<text x="${bx+10}" y="${by+20+i*16}" ${F} font-size="12.5" font-weight="bold" fill="#212529">${esc(l)}</text>`).join("")}
  return svg(W,H,o)}
 
-window.GORSEL=function(g){if(!g)return"";return({tablo,grafik,ses,sira,cizim,telefon,klasor,veriseti})[g.tur](g)};
+/* ---------- PROGRAM PENCERESİ ----------
+   {tur:"pencere", baslik:"..", renk:"#..", menu:[".."], menuAktif:0, arac:[".."|{t,vurgu}], govde:"belge|sunum|resim|tarayici|eposta|bloklar|model|video", ...}
+   Her gövdenin kendi alanları aşağıdaki fonksiyonlarda açıklanmıştır. */
+function pencere(g){
+ const W=g.genislik||440;let y=0,o="";
+ o+=`<rect x="0" y="0" width="${W}" height="26" rx="6" fill="${g.renk||"#2b3a67"}"/><rect x="0" y="14" width="${W}" height="12" fill="${g.renk||"#2b3a67"}"/>`+
+  [0,1,2].map(i=>`<circle cx="${12+i*14}" cy="13" r="4.5" fill="${["#ff6b6b","#ffd43b","#51cf66"][i]}"/>`).join("")+
+  `<text x="${W/2}" y="17" ${F} font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">${esc(g.baslik||"")}</text>`;y=26;
+ if(g.menu){let x=10;o+=`<rect x="0" y="${y}" width="${W}" height="22" fill="#f1f3f5"/>`;
+  g.menu.forEach((m,i)=>{const w=m.length*6.6+14;if(i===g.menuAktif)o+=`<rect x="${x-4}" y="${y+3}" width="${w}" height="16" rx="4" fill="#d0ebff"/>`;
+   o+=`<text x="${x+w/2-4}" y="${y+15}" ${F} font-size="11" text-anchor="middle" fill="#343a40">${esc(m)}</text>`;x+=w+4});y+=22}
+ if(g.arac){let x=8;o+=`<rect x="0" y="${y}" width="${W}" height="32" fill="#f8f9fa" stroke="#dee2e6"/>`;
+  g.arac.forEach(a=>{const t=typeof a=="string"?a:a.t,v=typeof a=="object"&&a.vurgu,w=Math.max(24,t.length*7+12);
+   o+=`<rect x="${x}" y="${y+5}" width="${w}" height="22" rx="4" fill="${v?"#fff3bf":"#fff"}" stroke="${v?"#e03131":"#ced4da"}" stroke-width="${v?2:1}"/>`+
+    `<text x="${x+w/2}" y="${y+20}" ${F} font-size="12" font-weight="bold" text-anchor="middle" fill="#212529" ${t=="T"?'font-style="italic"':""} ${t=="A"?'text-decoration="underline"':""}>${esc(t)}</text>`;x+=w+5});y+=32}
+ const G={belge,sunum,resim,tarayici,eposta,bloklar,model,video}[g.govde];
+ const r=G?G(g,W,y):{o:"",y:y+40};o+=r.o;y=r.y;
+ if(g.durum){o+=`<rect x="0" y="${y}" width="${W}" height="20" fill="#e9ecef"/><text x="8" y="${y+14}" ${F} font-size="10.5" fill="#495057">${esc(g.durum)}</text>`;y+=20}
+ return svg(W,y+1,`<rect width="${W}" height="${y+1}" rx="6" fill="#fff" stroke="#adb5bd"/>`+o)}
+/* belge: satirlar:[{t,kalin,italik,alti,boyut,hiza:"orta|sag|iki",renk,vurgu}] */
+function belge(g,W,y){let o=`<rect x="0" y="${y}" width="${W}" height="10" fill="#e9ecef"/>`;y+=10;const top=y;let yy=y+18;
+ const PX=34,PW=W-2*PX;let s="";
+ (g.satirlar||[]).forEach(l=>{const fs=l.boyut||12,L=sar(l.t,Math.floor(PW/(fs*0.55)));
+  L.forEach(t=>{const tx=l.hiza=="orta"?W/2:l.hiza=="sag"?W-PX-6:PX+6,an=l.hiza=="orta"?"middle":l.hiza=="sag"?"end":"start";
+   if(l.vurgu)s+=`<rect x="${PX+2}" y="${yy-fs}" width="${PW-4}" height="${fs+6}" fill="#fff3bf" stroke="#f08c00" stroke-dasharray="3 2"/>`;
+   s+=`<text x="${tx}" y="${yy}" ${F} font-size="${fs}" text-anchor="${an}" fill="${l.renk||"#212529"}" ${l.kalin?'font-weight="bold"':""} ${l.italik?'font-style="italic"':""} ${l.alti?'text-decoration="underline"':""}>${esc(t)}</text>`;yy+=fs+6});yy+=4});
+ if(g.resimKutu){s+=`<rect x="${W/2-50}" y="${yy}" width="100" height="56" rx="4" fill="#d0ebff" stroke="#1c7ed6"/><path d="M${W/2-40} ${yy+48}l22-24 16 16 10-8 22 16z" fill="#74c0fc"/><circle cx="${W/2+28}" cy="${yy+16}" r="7" fill="#ffd43b"/>`;yy+=64}
+ const h=yy-top+6;o+=`<rect x="0" y="${top}" width="${W}" height="${h+10}" fill="#e9ecef"/><rect x="${PX}" y="${top}" width="${PW}" height="${h}" fill="#fff" stroke="#ced4da"/>`+s;
+ return {o,y:top+h+10}}
+/* sunum: slaytlar:[başlık..], aktif, slayt:{baslik,maddeler:[..],resim,kalabalik} */
+function sunum(g,W,y){const S=g.slaytlar||["Başlık"],a=g.aktif||0,LW=92,th=48,MW=W-LW-24,MH=Math.round(MW*9/16),H=Math.max(S.length*(th+10)+10,MH+20);
+ let o=`<rect x="0" y="${y}" width="${LW}" height="${H}" fill="#f1f3f5"/><rect x="${LW}" y="${y}" width="${W-LW}" height="${H}" fill="#dee2e6"/>`;
+ S.forEach((t,i)=>{const yy=y+10+i*(th+10);o+=`<text x="8" y="${yy+12}" ${F} font-size="10" fill="#868e96">${i+1}</text><rect x="20" y="${yy}" width="64" height="${th-12}" rx="2" fill="#fff" stroke="${i==a?"#e8590c":"#adb5bd"}" stroke-width="${i==a?2.5:1}"/>`+
+  `<text x="52" y="${yy+20}" ${F} font-size="7.5" font-weight="bold" text-anchor="middle" fill="#495057">${esc(t.length>14?t.slice(0,13)+"…":t)}</text>`});
+ const sx=LW+12,sy=y+10,s=g.slayt||{};o+=`<rect x="${sx}" y="${sy}" width="${MW}" height="${MH}" fill="#fff" stroke="#868e96"/>`;
+ if(s.baslik)o+=`<text x="${sx+MW/2}" y="${sy+28}" ${F} font-size="${s.kalabalik?12:17}" font-weight="bold" text-anchor="middle" fill="#1c3d7a">${esc(s.baslik)}</text>`;
+ let yy=sy+(s.baslik?46:20);
+ if(s.kalabalik){sar(s.kalabalik,Math.floor(MW/4.6)).slice(0,14).forEach(l=>{o+=`<text x="${sx+10}" y="${yy}" ${F} font-size="8" fill="#343a40">${esc(l)}</text>`;yy+=10})}
+ (s.maddeler||[]).forEach(m=>{o+=`<circle cx="${sx+18}" cy="${yy-4}" r="3" fill="#e8590c"/><text x="${sx+28}" y="${yy}" ${F} font-size="13" fill="#212529">${esc(m)}</text>`;yy+=22});
+ if(s.resim)o+=`<rect x="${sx+MW-110}" y="${sy+MH-80}" width="96" height="66" rx="4" fill="#d3f9d8"/><path d="M${sx+MW-104} ${sy+MH-20}l26-30 18 18 12-10 30 22z" fill="#40c057"/><circle cx="${sx+MW-34}" cy="${sy+MH-62}" r="8" fill="#ffd43b"/>`;
+ return {o,y:y+H}}
+/* resim: sahne (manzara), kirp:true, katmanlar:[..], boyut:"1920 × 1080" , piksel:true */
+function resim(g,W,y){const KW=g.katmanlar?110:0,CW=W-KW,H=g.yukseklik||170;
+ let o=`<rect x="0" y="${y}" width="${CW}" height="${H}" fill="#868e96"/>`;const cx=20,cy=y+14,cw=CW-40,ch=H-28;
+ o+=`<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="#a5d8ff"/><circle cx="${cx+cw-40}" cy="${cy+30}" r="16" fill="#ffd43b"/>`+
+  `<path d="M${cx} ${cy+ch}l${cw*0.28} ${-ch*0.6} ${cw*0.2} ${ch*0.35} ${cw*0.22} ${-ch*0.45} ${cw*0.3} ${ch*0.7}z" fill="#5c940d"/><rect x="${cx}" y="${cy+ch-16}" width="${cw}" height="16" fill="#82c91e"/>`;
+ if(g.yazi)o+=`<text x="${cx+cw/2}" y="${cy+26}" ${F} font-size="${g.yaziBoyut||18}" font-weight="bold" text-anchor="middle" fill="${g.yaziRenk||"#fff"}" stroke="#1c3d7a" stroke-width=".6">${esc(g.yazi)}</text>`;
+ if(g.kirp)o+=`<rect x="${cx+cw*0.18}" y="${cy+ch*0.12}" width="${cw*0.6}" height="${ch*0.76}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 4"/><rect x="${cx}" y="${cy}" width="${cw*0.18}" height="${ch}" fill="#000" fill-opacity=".45"/><rect x="${cx+cw*0.78}" y="${cy}" width="${cw*0.22}" height="${ch}" fill="#000" fill-opacity=".45"/>`;
+ if(g.katmanlar){o+=`<rect x="${CW}" y="${y}" width="${KW}" height="${H}" fill="#f1f3f5"/><text x="${CW+8}" y="${y+16}" ${F} font-size="11" font-weight="bold" fill="#343a40">Katmanlar</text>`;
+  g.katmanlar.forEach((k,i)=>{const yy=y+24+i*28;o+=`<rect x="${CW+6}" y="${yy}" width="${KW-12}" height="24" rx="4" fill="#fff" stroke="#ced4da"/><rect x="${CW+11}" y="${yy+5}" width="14" height="14" fill="#a5d8ff" stroke="#868e96"/><text x="${CW+30}" y="${yy+16}" ${F} font-size="10.5" fill="#212529">${esc(k)}</text>`})}
+ return {o,y:y+H}}
+/* tarayici: adres, arama, sonuclar:[{baslik,adres,t,isaret}] */
+function tarayici(g,W,y){let o=`<rect x="0" y="${y}" width="${W}" height="30" fill="#e9ecef"/><rect x="10" y="${y+5}" width="${W-20}" height="20" rx="10" fill="#fff" stroke="#ced4da"/>`+
+  `<text x="22" y="${y+19}" ${F} font-size="11" fill="#495057">${esc(g.adres||"")}</text>`;y+=30;
+ if(g.arama){o+=`<rect x="20" y="${y+10}" width="${W-40}" height="26" rx="13" fill="#fff" stroke="#4c9be8" stroke-width="1.5"/><circle cx="36" cy="${y+22}" r="5" fill="none" stroke="#868e96" stroke-width="2"/><path d="M40 ${y+26}l4 4" stroke="#868e96" stroke-width="2"/>`+
+  `<text x="52" y="${y+27}" ${F} font-size="12" fill="#212529">${esc(g.arama)}</text>`;y+=44}
+ (g.sonuclar||[]).forEach(s=>{const L=sar(s.t||"",Math.floor((W-40)/5.8)).slice(0,2),h=36+L.length*14;
+  if(s.isaret)o+=`<rect x="12" y="${y}" width="${W-24}" height="${h}" rx="6" fill="#fff9db" stroke="#f08c00" stroke-dasharray="3 2"/>`;
+  o+=`<text x="20" y="${y+13}" ${F} font-size="10" fill="#2b8a3e">${esc(s.adres||"")}</text><text x="20" y="${y+29}" ${F} font-size="13" font-weight="bold" fill="#1c3d9a">${esc(s.baslik)}</text>`;
+  L.forEach((l,i)=>o+=`<text x="20" y="${y+44+i*14}" ${F} font-size="11" fill="#495057">${esc(l)}</text>`);y+=h+6});
+ return {o,y:y+6}}
+/* eposta: alanlar:[{ad,d,uyari}], ek:"dosya.pdf", govdeYazi:".." */
+function eposta(g,W,y){let o="";y+=8;
+ (g.alanlar||[]).forEach(a=>{o+=`<text x="12" y="${y+15}" ${F} font-size="11" font-weight="bold" fill="#495057">${esc(a.ad)}</text><rect x="70" y="${y}" width="${W-82}" height="22" rx="4" fill="#fff" stroke="${a.uyari?"#e03131":"#ced4da"}" stroke-width="${a.uyari?2:1}"/>`+
+  `<text x="78" y="${y+15}" ${F} font-size="11" fill="#212529">${esc(a.d||"")}</text>`;y+=28});
+ if(g.ek){o+=`<rect x="70" y="${y}" width="150" height="24" rx="12" fill="#e7f5ff" stroke="#74c0fc"/><path d="M82 ${y+6}v10a4 4 0 0 0 8 0v-9" fill="none" stroke="#1c7ed6" stroke-width="1.6"/><text x="98" y="${y+16}" ${F} font-size="10.5" fill="#1c3d7a">${esc(g.ek)}</text>`;y+=30}
+ const L=sar(g.govdeYazi||"",Math.floor((W-40)/5.9));o+=`<rect x="12" y="${y}" width="${W-24}" height="${L.length*15+16}" fill="#fff" stroke="#dee2e6"/>`;
+ L.forEach((l,i)=>o+=`<text x="20" y="${y+18+i*15}" ${F} font-size="11.5" fill="#212529">${esc(l)}</text>`);y+=L.length*15+22;
+ if(g.gonder!==false){o+=`<rect x="12" y="${y}" width="70" height="24" rx="6" fill="#1c7ed6"/><text x="47" y="${y+16}" ${F} font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">Gönder</text>`;y+=32}
+ return {o,y}}
+/* bloklar: kategoriler:[[ad,renk]..], bloklar:[{t,renk,olay,girinti}] */
+function bloklar(g,W,y){const K=g.kategoriler||[["Olaylar","#ffab19"],["Hareket","#4c97ff"],["Görünüm","#9966ff"],["Yapay Zekâ","#0fbd8c"]],LW=96;
+ const N=(g.bloklar||[]).length,H=Math.max(K.length*26+16,N*30+40);
+ let o=`<rect x="0" y="${y}" width="${LW}" height="${H}" fill="#f8f9fa"/>`;
+ K.forEach((k,i)=>{const yy=y+10+i*26;o+=`<circle cx="16" cy="${yy+9}" r="7" fill="${k[1]}"/><text x="28" y="${yy+13}" ${F} font-size="10.5" fill="#343a40">${esc(k[0])}</text>`});
+ o+=`<rect x="${LW}" y="${y}" width="${W-LW}" height="${H}" fill="#fff"/>`;let yy=y+18;
+ (g.bloklar||[]).forEach(b=>{const x=LW+20+(b.girinti||0)*18,w=Math.min(W-x-12,b.t.length*6.4+24);
+  if(b.olay)o+=`<path d="M${x} ${yy+6}q${w*0.2} -14 ${w*0.4} 0h${w*0.6}v22H${x}z" fill="${b.renk||"#ffab19"}"/>`;
+  else o+=`<path d="M${x} ${yy}h12l4 4h10l4-4h${w-30}v24h${-(w-30)}l-4 4h-10l-4-4h-12z" fill="${b.renk||"#4c97ff"}"/>`;
+  if(b.vurgu)o+=`<rect x="${x-4}" y="${yy-4}" width="${w+8}" height="34" rx="6" fill="none" stroke="#e03131" stroke-width="2" stroke-dasharray="4 3"/>`;
+  o+=`<text x="${x+10}" y="${yy+16}" ${F} font-size="11" font-weight="bold" fill="#fff">${esc(b.t)}</text>`;yy+=30});
+ return {o,y:y+H}}
+/* model: siniflar:[{ad,n}], sonuc:[{ad,yuzde}], test:"kedi" */
+function model(g,W,y){const S=g.siniflar||[],H=Math.max(S.length*46+16,150);let o=`<rect x="0" y="${y}" width="${W}" height="${H}" fill="#f8f9fa"/>`;
+ S.forEach((s,i)=>{const yy=y+10+i*46;o+=`<rect x="10" y="${yy}" width="150" height="38" rx="6" fill="#fff" stroke="${s.uyari?"#e03131":"#ced4da"}" stroke-width="${s.uyari?2:1}"/><text x="20" y="${yy+16}" ${F} font-size="12" font-weight="bold" fill="#212529">${esc(s.ad)}</text>`+
+  `<text x="20" y="${yy+31}" ${F} font-size="10.5" fill="${s.uyari?"#e03131":"#495057"}">${s.n} örnek</text>`;
+  for(let k=0;k<Math.min(5,Math.ceil(s.n/10));k++)o+=`<rect x="${98+k*11}" y="${yy+10}" width="9" height="18" rx="2" fill="${["#4c9be8","#ff6b9d","#2eb886","#ffd166"][i%4]}"/>`;
+  o+=`<path d="M162 ${yy+19}h20" stroke="#adb5bd" stroke-width="2"/>`});
+ const bx=186;o+=`<rect x="${bx}" y="${y+H/2-18}" width="86" height="36" rx="8" fill="#7048e8"/><text x="${bx+43}" y="${y+H/2+4}" ${F} font-size="11.5" font-weight="bold" text-anchor="middle" fill="#fff">Modeli Eğit</text>`;
+ const rx=bx+100,rw=W-rx-10;o+=`<rect x="${rx}" y="${y+10}" width="${rw}" height="${H-20}" rx="6" fill="#fff" stroke="#ced4da"/><text x="${rx+8}" y="${y+26}" ${F} font-size="11" font-weight="bold" fill="#343a40">Önizleme</text>`;
+ if(g.test)o+=`<g transform="translate(${rx+rw/2-20},${y+32})">${HAYVAN[g.test]?HAYVAN[g.test](0,0):""}</g>`;
+ (g.sonuc||[]).forEach((s,i)=>{const yy=y+88+i*20,bw=rw-84;o+=`<text x="${rx+8}" y="${yy+11}" ${F} font-size="10" fill="#212529">${esc(s.ad)}</text><rect x="${rx+50}" y="${yy+2}" width="${bw}" height="11" rx="5" fill="#e9ecef"/>`+
+  `<rect x="${rx+50}" y="${yy+2}" width="${bw*s.yuzde/100}" height="11" rx="5" fill="${["#4c9be8","#ff6b9d","#2eb886","#ffd166"][i%4]}"/><text x="${rx+52+bw}" y="${yy+11}" ${F} font-size="9.5" fill="#212529">%${s.yuzde}</text>`});
+ return {o,y:y+H}}
+/* video: onizleme:"..", izler:[{ad,parcalar:[{bas,son,t,renk}]}] */
+function video(g,W,y){const PH=110;let o=`<rect x="0" y="${y}" width="${W}" height="${PH}" fill="#212529"/><rect x="${W/2-90}" y="${y+8}" width="180" height="${PH-16}" fill="#495057"/>`+
+  `<path d="M${W/2-10} ${y+PH/2-14}l24 14-24 14z" fill="#fff"/>`;
+ if(g.onizleme)o+=`<text x="${W/2}" y="${y+PH-14}" ${F} font-size="11" font-weight="bold" text-anchor="middle" fill="#ffd43b">${esc(g.onizleme)}</text>`;y+=PH;
+ const LW=70,TW=W-LW-10;o+=`<rect x="0" y="${y}" width="${W}" height="18" fill="#e9ecf3"/>`;
+ for(let s=0;s<=10;s+=2)o+=`<text x="${LW+TW*s/10}" y="${y+13}" ${F} font-size="9.5" text-anchor="middle" fill="#666">0:${String(s*3).padStart(2,"0")}</text>`;y+=20;
+ (g.izler||[]).forEach(iz=>{o+=`<rect x="4" y="${y}" width="${LW-10}" height="30" rx="4" fill="#f1f3f8" stroke="#d0d5e2"/><text x="${LW/2-1}" y="${y+19}" ${F} font-size="10.5" font-weight="bold" text-anchor="middle" fill="#333">${esc(iz.ad)}</text>`+
+  `<rect x="${LW}" y="${y}" width="${TW}" height="30" fill="#f7f9ff" stroke="#d0d5e2"/>`;
+  (iz.parcalar||[]).forEach(p=>{const x=LW+TW*p.bas,w=TW*(p.son-p.bas);o+=`<rect x="${x+1}" y="${y+3}" width="${w-2}" height="24" rx="4" fill="${p.renk||"#748ffc"}" ${p.vurgu?'stroke="#e03131" stroke-width="2.5" stroke-dasharray="4 3"':""}/>`+
+   `<text x="${x+w/2}" y="${y+19}" ${F} font-size="10" font-weight="bold" text-anchor="middle" fill="#fff">${esc(p.t||"")}</text>`});y+=34});
+ return {o,y:y+4}}
+
+/* ---------- AĞ ŞEMASI ----------
+   {tur:"agsema", modem:"Modem", soru:true, internet:true, cihazlar:[{ad,tur:"pc|tel|tablet|yazici|tv|laptop",bag:"kablo|wifi"}]} */
+function agsema(g){
+ const C=g.cihazlar||[],n=C.length,cw=96,W=Math.max(360,n*cw+20),top=g.internet===false?10:70,my=top+30,dy=my+90,H=dy+80;
+ let o=`<rect width="${W}" height="${H}" fill="#fff"/>`;const mx=W/2;
+ if(g.internet!==false){o+=`<path d="M${mx-44} 52a18 18 0 0 1 6-32 24 24 0 0 1 42-8 20 20 0 0 1 34 14 15 15 0 0 1-4 26z" fill="#e7f5ff" stroke="#4c9be8" stroke-width="2"/><text x="${mx}" y="40" ${F} font-size="13" font-weight="bold" text-anchor="middle" fill="#1c3d7a">İnternet</text>`+
+  `<path d="M${mx} 54V${my-14}" stroke="#495057" stroke-width="3"/>`}
+ o+=`<rect x="${mx-46}" y="${my-14}" width="92" height="30" rx="8" fill="${g.soru?"#fff3bf":"#343a40"}" stroke="${g.soru?"#f08c00":"#212529"}" stroke-width="2"/>`+
+  `<path d="M${mx-30} ${my-14}l-6-16M${mx+30} ${my-14}l6-16" stroke="#343a40" stroke-width="3" stroke-linecap="round"/>`+
+  `<text x="${mx}" y="${my+6}" ${F} font-size="13" font-weight="bold" text-anchor="middle" fill="${g.soru?"#e8590c":"#fff"}">${esc(g.soru?"?":(g.modem||"Modem"))}</text>`;
+ C.forEach((c,i)=>{const x=10+i*((W-20)/n)+(W-20)/n/2,yy=dy;
+  if(c.bag=="wifi"){o+=`<path d="M${mx} ${my+16}L${x} ${yy-6}" stroke="#4c9be8" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+   const ax=(mx+x)/2,ay=(my+16+yy-6)/2;o+=`<path d="M${ax-9} ${ay-2}a12 12 0 0 1 18 0M${ax-5} ${ay+2}a6 6 0 0 1 10 0" fill="none" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round"/><circle cx="${ax}" cy="${ay+5}" r="2" fill="#1c7ed6"/>`}
+  else o+=`<path d="M${mx} ${my+16}L${x} ${yy-6}" stroke="#495057" stroke-width="3.5"/>`;
+  const t=c.tur||"pc";
+  if(t=="pc"||t=="tv")o+=`<rect x="${x-24}" y="${yy}" width="48" height="32" rx="3" fill="#343a40"/><rect x="${x-20}" y="${yy+4}" width="40" height="24" fill="#74c0fc"/><rect x="${x-(t=="tv"?14:6)}" y="${yy+32}" width="${t=="tv"?28:12}" height="6" fill="#495057"/>`;
+  else if(t=="laptop")o+=`<rect x="${x-20}" y="${yy+2}" width="40" height="26" rx="2" fill="#343a40"/><rect x="${x-17}" y="${yy+5}" width="34" height="20" fill="#74c0fc"/><path d="M${x-26} ${yy+28}h52l-4 6h-44z" fill="#868e96"/>`;
+  else if(t=="tel")o+=`<rect x="${x-10}" y="${yy}" width="20" height="36" rx="4" fill="#343a40"/><rect x="${x-7}" y="${yy+4}" width="14" height="26" fill="#74c0fc"/>`;
+  else if(t=="tablet")o+=`<rect x="${x-18}" y="${yy}" width="36" height="36" rx="4" fill="#343a40"/><rect x="${x-14}" y="${yy+4}" width="28" height="28" fill="#74c0fc"/>`;
+  else if(t=="yazici")o+=`<rect x="${x-20}" y="${yy+10}" width="40" height="20" rx="3" fill="#868e96"/><rect x="${x-12}" y="${yy}" width="24" height="12" fill="#fff" stroke="#868e96"/><rect x="${x-12}" y="${yy+26}" width="24" height="10" fill="#fff" stroke="#868e96"/>`;
+  o+=`<text x="${x}" y="${yy+52}" ${F} font-size="11.5" font-weight="bold" text-anchor="middle" fill="#212529">${esc(c.ad)}</text>`+
+   `<text x="${x}" y="${yy+66}" ${F} font-size="10" text-anchor="middle" fill="${c.bag=="wifi"?"#1c7ed6":"#495057"}">${c.bag=="wifi"?"kablosuz":"kablolu"}</text>`});
+ return svg(W,H,o)}
+
+window.GORSEL=function(g){if(!g)return"";return({tablo,grafik,ses,sira,cizim,telefon,klasor,veriseti,pencere,agsema})[g.tur](g)};
 })();

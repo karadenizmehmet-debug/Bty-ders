@@ -15,9 +15,9 @@ const YAZILILAR=[
 ];
 const DERSLER=[
  {id:"5-sinif",emoji:"💻",ad:"5. Sınıf",alt:"Bilişim Teknolojileri ve Yazılım",
-  hazir:{"1-donem-1-yazili":true}},
+  hazir:{"1-donem-1-yazili":true,"1-donem-2-yazili":true}},
  {id:"6-sinif",emoji:"📊",ad:"6. Sınıf",alt:"Bilişim Teknolojileri ve Yazılım",
-  hazir:{"1-donem-1-yazili":true}},
+  hazir:{"1-donem-1-yazili":true,"1-donem-2-yazili":true}},
  {id:"7-yapay-zeka",emoji:"🤖",ad:"7. Sınıf",alt:"Yapay Zekâ Uygulamaları",
-  hazir:{"1-donem-1-yazili":true}}
+  hazir:{"1-donem-1-yazili":true,"1-donem-2-yazili":true}}
 ];
