@@ -66,8 +66,12 @@ const [h,intro,cs,o,lb]=S[si];const n=cs.length,c=n<=4?n:3,L=lb||B.karsilastirma
 Z.innerHTML=`<h2>${h}${oc?`<span class="oc">${oc}</span>`:""}</h2><p class="intro">${intro}</p><div class="grid" style="--c:${c}">`+cs.map(k=>k[2]===null?
 `<div class="card"><div class="em">${k[0]}</div><b>${k[1]}</b><div class="cmp"><div class="n"><small>${L[0]}</small>${k[4]}</div><div class="y"><small>${L[1]}</small>${k[5]}</div></div></div>`:
 `<div class="card"><div class="em">${k[0]}</div><b>${k[1]}</b><p>${k[2]}</p><div class="ex">💬 ${k[3]}</div></div>`).join("")+`</div>`;
+sigdir(Z.querySelectorAll(".card"));
 $("#pv").disabled=false;$("#nx").disabled=false;$("#nx").textContent=si==S.length-1?"Sözlüğe Geç ▶":"İleri ▶";
 dots(S.length,si,()=>"",i=>{si=i;draw()});}
+/* Taşan kartlarda yazıları kart içine sığana kadar biraz küçült (içerik değişmez) */
+function sigdir(L,s){L.forEach(c=>{for(let k=0;k<8&&c.scrollHeight>c.clientHeight+1;k++){const E=c.querySelectorAll(s||"b,p,.ex,.em,.cmp div,small");
+ (E.length?E:[c]).forEach(e=>{e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*.94)+"px"})}})}
 
 function gloss(){
 const part=W.slice(gi*WP,gi*WP+WP);
@@ -90,6 +94,7 @@ ${x.g&&window.GORSEL?`<div class="qtop"><div class="qq">${x.q}</div><div class="
 <div class="box hb ${s>=1?"open":""}"><span class="lb">💡 İpucu</span>${s>=1?`<div class="tx">${x.h}</div>`:`<button class="rv h" id="bh">💡 İpucunu Göster</button>`}</div>
 <div class="box ab ${s>=2?"open":""}"><span class="lb">✅ Cevap</span>${s>=2?`<div class="tx">${x.a}</div>`:s>=1?`<button class="rv a" id="ba">✅ Cevabı Göster</button>`:`<div class="wait">Önce ipucuna bak, biraz düşün 🤔</div>`}</div>
 </div>`;
+sigdir(Z.querySelectorAll(".box"),".tx");sigdir(Z.querySelectorAll(".qq"),"x-yok");
 const bh=$("#bh"),ba=$("#ba");if(bh)bh.onclick=()=>{st[qi]=1;quiz()};if(ba)ba.onclick=()=>{st[qi]=2;quiz()};
 $("#pv").disabled=false;$("#nx").disabled=false;$("#nx").textContent=qi==Q.length-1?"Menü ▶":"İleri ▶";
 dots(Q.length,qi,i=>st[i]==2?"a":st[i]==1?"h":"",i=>{qi=i;draw()});}

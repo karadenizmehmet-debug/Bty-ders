@@ -69,7 +69,7 @@ function grafik(g){
 function ses(g){
  const w=420,LW=78,IH=58,T=26,h=T+g.izler.length*(IH+8)+(g.isaret?18:4);
  let o=`<rect width="${w}" height="${h}" fill="#fff"/><rect width="${w}" height="20" fill="#e9ecf3"/>`;
- for(let s=0;s<=10;s+=2){const x=LW+(w-LW-8)*s/10;o+=`<text x="${x}" y="14" ${F} font-size="10" text-anchor="middle" fill="#666">0:${String(s).padStart(2,"0")}</text>`}
+ for(let s=0;s<=10;s+=2){const x=LW+(w-LW-8)*s/10;o+=`<text x="${x}" y="14" ${F} font-size="10" text-anchor="${s==10?"end":"middle"}" fill="#666">0:${String(s).padStart(2,"0")}</text>`}
  g.izler.forEach((iz,k)=>{const y=T+k*(IH+8),cy=y+IH/2,amp=IH/2*Math.min(1,iz.g);
   o+=`<rect x="0" y="${y}" width="${LW-6}" height="${IH}" rx="6" fill="#f1f3f8" stroke="#d0d5e2"/><text x="${(LW-6)/2}" y="${cy+4}" ${F} font-size="12" font-weight="bold" text-anchor="middle" fill="#333">${esc(iz.ad)}</text>`+
    `<rect x="${LW}" y="${y}" width="${w-LW-8}" height="${IH}" rx="6" fill="#f7f9ff" stroke="#d0d5e2"/>`;
@@ -194,7 +194,7 @@ yayagecidi:`<rect x="0" y="62" width="160" height="58" fill="#868e96"/><path d="
 <rect x="6" y="66" width="70" height="34" rx="10" fill="#f1f3f5" stroke="#495057" stroke-width="2"/><rect x="48" y="70" width="22" height="14" rx="3" fill="#74c0fc"/><circle cx="22" cy="102" r="8" fill="#343a40"/><circle cx="60" cy="102" r="8" fill="#343a40"/>
 <rect x="34" y="58" width="16" height="8" rx="3" fill="#495057"/><path d="M50 62l70-24v52z" fill="#ffd43b" opacity=".35"/>
 <circle cx="126" cy="60" r="6" fill="#ffc9a0"/><path d="M120 68h12l2 18h-16z" fill="#f03e3e"/><path d="M122 86l-4 14M130 86l4 14" stroke="#343a40" stroke-width="4"/>
-<rect x="104" y="40" width="44" height="14" rx="3" fill="none" stroke="#e03131" stroke-width="2"/><text x="126" y="36" font-family="Roboto, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#e03131">yaya algılandı</text>`,
+<rect x="104" y="40" width="44" height="14" rx="3" fill="none" stroke="#e03131" stroke-width="2"/><text x="118" y="36" font-family="Roboto, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#e03131">yaya algılandı</text>`,
 kamera:`<rect x="0" y="0" width="160" height="120" rx="12" fill="#f8f9fa"/><path d="M10 10h34l6 10-6 6H18z" fill="#495057"/><circle cx="40" cy="18" r="4" fill="#ff6b6b"/>
 ${[30,52,74,96,118,140,41,63,85,107,129].map((x,i)=>`<circle cx="${x}" cy="${i<6?62:92}" r="9" fill="#ffc9a0"/><rect x="${x-8}" y="${i<6?72:102}" width="16" height="12" rx="4" fill="${["#74c0fc","#ffa8a8","#b2f2bb","#ffe066","#d0bfff","#ffc078"][i%6]}"/>`).join("")}
 <rect x="74" y="78" width="22" height="26" fill="none" stroke="#2f9e44" stroke-width="2.5"/><text x="85" y="118" font-family="Roboto, sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#2f9e44">eşleşti</text>`,
@@ -256,7 +256,7 @@ function klasor(g){
    `<path d="M${x0+10} ${10}h8l3 3h10v9H${x0+10}z" fill="#ffd43b" stroke="#f08c00"/><text x="${x0+38}" y="18" ${F} font-size="12" font-weight="bold" fill="#343a40">${esc(p.baslik)}</text>`;
   p.ogeler.forEach((it,i)=>{const ad=typeof it=="string"?it:it.ad,cx=x0+(i%sut)*cw+cw/2,cy=34+Math.floor(i/sut)*70;
    if(it.vurgu)o+=`<rect x="${cx-cw/2+4}" y="${cy-2}" width="${cw-8}" height="64" rx="6" fill="#fff3bf" stroke="#f08c00" stroke-dasharray="${it.soluk?"4 3":"0"}"/>`;
-   o+=`<g opacity="${it.soluk?.35:1}">${dosyaIkon(ad,cx-20,cy+4)}<text x="${cx}" y="${cy+56}" ${F} font-size="10" text-anchor="middle" fill="#212529">${esc(ad.length>16?ad.slice(0,15)+"…":ad)}</text></g>`})});
+   o+=`<g opacity="${it.soluk?.35:1}">${dosyaIkon(ad,cx-20,cy+4)}<text x="${cx}" y="${cy+56}" ${F} font-size="10" text-anchor="middle" fill="#212529">${esc((m=>ad.length>m?ad.slice(0,m-1)+"…":ad)(Math.max(6,Math.floor((cw-4)/5.7))))}</text></g>`})});
  if(g.ok&&n>1){const y=H/2;o+=`<path d="M${PW+6} ${y}h${gap-14}" stroke="#e03131" stroke-width="3"/><path d="M${PW+gap-10} ${y-6}l6 6-6 6" fill="none" stroke="#e03131" stroke-width="3"/><text x="${PW+gap/2}" y="${y-10}" ${F} font-size="9.5" font-weight="bold" text-anchor="middle" fill="#e03131">${esc(g.ok)}</text>`}
  return svg(W,H,`<rect width="${W}" height="${H}" fill="#fff"/>`+o)}
 
@@ -355,7 +355,7 @@ function eposta(g,W,y){let o="";y+=8;
  if(g.gonder!==false){o+=`<rect x="12" y="${y}" width="70" height="24" rx="6" fill="#1c7ed6"/><text x="47" y="${y+16}" ${F} font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">Gönder</text>`;y+=32}
  return {o,y}}
 /* bloklar: kategoriler:[[ad,renk]..], bloklar:[{t,renk,olay,girinti}] */
-function bloklar(g,W,y){const K=g.kategoriler||[["Olaylar","#ffab19"],["Hareket","#4c97ff"],["Görünüm","#9966ff"],["Yapay Zekâ","#0fbd8c"]],LW=96;
+function bloklar(g,W,y){const K=g.kategoriler||[["Olaylar","#ffab19"],["Hareket","#4c97ff"],["Görünüm","#9966ff"],["Yapay Zekâ","#0fbd8c"]],LW=Math.max(96,Math.max(...K.map(k=>k[0].length))*6.2+40);
  const N=(g.bloklar||[]).length,H=Math.max(K.length*26+16,N*30+40);
  let o=`<rect x="0" y="${y}" width="${LW}" height="${H}" fill="#f8f9fa"/>`;
  K.forEach((k,i)=>{const yy=y+10+i*26;o+=`<circle cx="16" cy="${yy+9}" r="7" fill="${k[1]}"/><text x="28" y="${yy+13}" ${F} font-size="10.5" fill="#343a40">${esc(k[0])}</text>`});
@@ -383,7 +383,7 @@ function video(g,W,y){const PH=110;let o=`<rect x="0" y="${y}" width="${W}" heig
   `<path d="M${W/2-10} ${y+PH/2-14}l24 14-24 14z" fill="#fff"/>`;
  if(g.onizleme)o+=`<text x="${W/2}" y="${y+PH-14}" ${F} font-size="11" font-weight="bold" text-anchor="middle" fill="#ffd43b">${esc(g.onizleme)}</text>`;y+=PH;
  const LW=70,TW=W-LW-10;o+=`<rect x="0" y="${y}" width="${W}" height="18" fill="#e9ecf3"/>`;
- for(let s=0;s<=10;s+=2)o+=`<text x="${LW+TW*s/10}" y="${y+13}" ${F} font-size="9.5" text-anchor="middle" fill="#666">0:${String(s*3).padStart(2,"0")}</text>`;y+=20;
+ for(let s=0;s<=10;s+=2)o+=`<text x="${LW+TW*s/10-(s==10?2:0)}" y="${y+13}" ${F} font-size="9.5" text-anchor="${s==10?"end":"middle"}" fill="#666">0:${String(s*3).padStart(2,"0")}</text>`;y+=20;
  (g.izler||[]).forEach(iz=>{o+=`<rect x="4" y="${y}" width="${LW-10}" height="30" rx="4" fill="#f1f3f8" stroke="#d0d5e2"/><text x="${LW/2-1}" y="${y+19}" ${F} font-size="10.5" font-weight="bold" text-anchor="middle" fill="#333">${esc(iz.ad)}</text>`+
   `<rect x="${LW}" y="${y}" width="${TW}" height="30" fill="#f7f9ff" stroke="#d0d5e2"/>`;
   (iz.parcalar||[]).forEach(p=>{const x=LW+TW*p.bas,w=TW*(p.son-p.bas);o+=`<rect x="${x+1}" y="${y+3}" width="${w-2}" height="24" rx="4" fill="${p.renk||"#748ffc"}" ${p.vurgu?'stroke="#e03131" stroke-width="2.5" stroke-dasharray="4 3"':""}/>`+

@@ -8,7 +8,7 @@ const IST={
 
 /* ---------- 🔍 BİLİM DEDEKTİFİ ---------- */
 vaka:[
-{o:4,b:"Çok Büyük Video Dosyası",
+{o:4,b:"Açılmayan Video Dosyası",
  v:"Emir, okul tanıtım videosunu bitirdi. Videoyu arkadaşlarına göndermek istiyor ama video programının kendi proje dosyasını gönderiyor. Arkadaşları dosyayı telefonlarında hiçbir şekilde açamıyor.",
  i:["Proje dosyası yalnızca o video programında açılır.","Video herkesin açabileceği bir biçimde kaydedilmelidir.","Bu işleme dışa aktarma denir; .mp4 en yaygın video biçimidir."],
  q:"Emir ne yapmalıdır?",
