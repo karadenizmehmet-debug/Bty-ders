@@ -1,5 +1,5 @@
 /* Sürüm etiketi: düzeltmede +0.0.1, yeni içerikte +0.1 artırılır (giriş sayfasında ve uygulamaların altında görünür). */
-const SURUM="v1.18";
+const SURUM="v1.19";
 /* Koyu/açık tema: varsayılan koyu. Seçim bu cihazda "bty-tema" anahtarında tutulur. © Mehmet Karadeniz, 2026-2027 */
 (function(){var K="bty-tema",R=document.documentElement;
 function oku(){try{return localStorage.getItem(K)}catch(e){return null}}

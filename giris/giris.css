@@ -41,3 +41,20 @@ footer{text-align:center;font-size:12px;opacity:.55;margin-top:24px}
 :root[data-theme="light"] .ver{color:#14162e}
 :root[data-theme="light"] .pk{border-color:#14162e33}
 :root[data-theme="light"] .pk:hover{background:#14162e14}
+
+/* Öğretmen paneli */
+#omod{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:50;padding:16px}
+#omod .okut{background:var(--card);border:2px solid #ffffff22;border-radius:22px;padding:clamp(18px,3vw,30px);width:min(720px,100%);max-height:90vh;overflow:auto}
+#omod h3{font-size:clamp(20px,2.2vw,28px);margin-bottom:10px}
+#omod input[type=password]{width:100%;font-size:22px;padding:12px 16px;border-radius:14px;border:2px solid #ffffff33;background:#0f1226;color:var(--tx);margin:6px 0}
+#omod .oer{color:#ff6b6b;font-weight:700}
+#omod .oac{color:var(--mut);font-size:15px;margin:6px 0}
+#omod .oal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+#omod .btn.ok{background:var(--ok);color:#0f1226}
+#omod .ode{margin:10px 0;padding:10px 12px;border-radius:14px;background:#ffffff0d}
+#omod .ode b{display:block;margin-bottom:6px;font-size:18px}
+#omod .osw{display:inline-flex;align-items:center;gap:8px;margin:4px 14px 4px 0;font-size:17px;cursor:pointer}
+#omod .osw input{width:22px;height:22px;accent-color:var(--ok)}
+:root[data-theme="light"] #omod .okut{background:#fff;border-color:#14162e22}
+:root[data-theme="light"] #omod input[type=password]{background:#f3f4ff;color:#14162e;border-color:#14162e33}
+:root[data-theme="light"] #omod .ode{background:#14162e0d}

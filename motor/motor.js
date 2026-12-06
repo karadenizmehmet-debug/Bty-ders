@@ -252,4 +252,16 @@ addEventListener("resize",fit);fit();
 /* Soru görselleri ayrı dosyada (gorsel.js); motorla aynı sürümle yüklenir */
 if(window.GORSEL||!Q.some(x=>x.g))draw();
 else{const sc=document.createElement("script");sc.src=document.querySelector('script[src*="motor/motor.js"]').src.replace("motor.js","gorsel.js");sc.onload=sc.onerror=()=>{lk="";draw()};document.head.appendChild(sc);draw()}
+/* Öğretmenin kapattığı yazılılar öğrencilere açılmaz. Ayar: giris/ayar.js (Firestore ayar/yazililar) */
+(function(){if(PAKETTE)return;const mt=location.pathname.match(/dersler\/([^/]+)\/([^/]+)/);if(!mt)return;
+ const k=mt[1]+":"+mt[2];try{if(sessionStorage.getItem("bty-ogretmen")==="1")return}catch(e){}
+ const kapat=()=>{if(document.getElementById("kapali"))return;const d=document.createElement("div");d.id="kapali";
+  d.innerHTML=`<div><div class="ki">🔒</div><h2>Bu yazılı şu an kapalı</h2><p>Öğretmenin açtığında kullanabilirsin.</p><a href="../../../">◀ Ana sayfaya dön</a></div>`;document.body.appendChild(d)};
+ const ac=()=>{const d=document.getElementById("kapali");if(d)d.remove()};
+ try{const c=JSON.parse(localStorage.getItem("bty-aktif"));if(c&&c[k]===false)kapat()}catch(e){}
+ const c2=new AbortController();setTimeout(()=>c2.abort(),5000);
+ fetch("https://firestore.googleapis.com/v1/projects/bty-ders2026/databases/(default)/documents/ayar/yazililar?t="+Date.now(),{signal:c2.signal,cache:"no-store"})
+  .then(r=>r.status===404?{}:r.ok?r.json():Promise.reject()).then(j=>{const f=(((j.fields||{}).aktif||{}).mapValue||{}).fields||{},m={};
+   for(const x in f)m[x]=!!f[x].booleanValue;try{localStorage.setItem("bty-aktif",JSON.stringify(m))}catch(e){}m[k]===false?kapat():ac()}).catch(()=>{});
+})();
 })();
