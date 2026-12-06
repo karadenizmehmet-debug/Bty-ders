@@ -18,6 +18,8 @@
        Program penceresi (kelime işlemci, sunum, görsel/video düzenleme, tarayıcı, e-posta, blok kodlama, YZ modeli).
    {tur:"agsema", cihazlar:[{ad,tur,bag:"kablo|wifi"}]}
        Modem ve cihazlardan oluşan ev/okul ağı.
+   {tur:"akis", adimlar:[{t,tip:"bas|islem|gc|karar",hayir,geri,vurgu,soru}]}
+       Algoritma akış şeması.
    © Mehmet Karadeniz, 2026-2027
    ============================================================ */
 (function(){
@@ -93,7 +95,7 @@ function sira(g){
  g.bloklar.forEach((b,i)=>{const x=i*(bw+gap);
   o+=`<rect x="${x}" y="${T}" width="${bw}" height="52" rx="8" fill="${renk[i%4]}" stroke="${kenar[i%4]}" stroke-width="2"/>`;
   const sat=String(b).split("\n");sat.forEach((s,k)=>{o+=`<text x="${x+bw/2}" y="${T+26-(sat.length-1)*8+k*16+4}" ${F} font-size="12.5" font-weight="${k?"normal":"bold"}" text-anchor="middle" fill="#222">${esc(s)}</text>`});
-  o+=`<text x="${x+bw/2}" y="${T+68}" ${F} font-size="11" text-anchor="middle" fill="#777">${i+1}. parça</text>`;
+  o+=`<text x="${x+bw/2}" y="${T+68}" ${F} font-size="11" text-anchor="middle" fill="#777">${i+1}. ${g.etiket||"parça"}</text>`;
   if(i<n-1)o+=`<path d="M${x+bw+2} ${T+26}h${gap-4}" stroke="#999" stroke-width="2"/>`});
  return svg(w,h,o)}
 
@@ -414,5 +416,31 @@ function agsema(g){
    `<text x="${x}" y="${yy+66}" ${F} font-size="10" text-anchor="middle" fill="${c.bag=="wifi"?"#1c7ed6":"#495057"}">${c.bag=="wifi"?"kablosuz":"kablolu"}</text>`});
  return svg(W,H,o)}
 
-window.GORSEL=function(g){if(!g)return"";return({tablo,grafik,ses,sira,cizim,telefon,klasor,veriseti,pencere,agsema})[g.tur](g)};
+/* ---------- AKIŞ ŞEMASI ----------
+   {tur:"akis", adimlar:[{t,tip:"bas|islem|gc|karar", hayir:"yan kutu yazısı", geri:adımNo, vurgu, soru}], baslik}
+   bas: başla/bitir (oval), islem: dikdörtgen, gc: girdi/çıktı (paralelkenar), karar: eşkenar dörtgen
+   karar: "Evet" aşağı; "Hayır" ya yan kutuya (hayir) ya da geri:k ile k. adıma döner */
+function akis(g){
+ const A=g.adimlar||[],cx=150,NW=200,NH=38,DH=54,GAP=24,W=g.adimlar.some(a=>a.hayir)?440:(A.some(a=>a.geri!=null)?330:300);
+ let y=12,o="",Y=[];
+ const arr=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#495057" stroke-width="2"/>`+(y2>y1?`<path d="M${x2-5} ${y2-8}L${x2} ${y2}L${x2+5} ${y2-8}" fill="none" stroke="#495057" stroke-width="2"/>`:x2<x1?`<path d="M${x2+8} ${y2-5}L${x2} ${y2}L${x2+8} ${y2+5}" fill="none" stroke="#495057" stroke-width="2"/>`:`<path d="M${x2-8} ${y2-5}L${x2} ${y2}L${x2-8} ${y2+5}" fill="none" stroke="#495057" stroke-width="2"/>`);
+ A.forEach((a,i)=>{const h=a.tip=="karar"?DH:NH;Y.push([y,h]);y+=h+GAP});
+ const H=y-GAP+14;
+ A.forEach((a,i)=>{const [yy,h]=Y[i],f=a.vurgu?"#fff3bf":a.tip=="bas"?"#d3f9d8":a.tip=="karar"?"#ffe8cc":a.tip=="gc"?"#e5dbff":"#d0ebff",s=a.vurgu?"#e8590c":"#495057";
+  const t=a.soru?"?":a.t;
+  if(a.tip=="bas")o+=`<rect x="${cx-NW/2+20}" y="${yy}" width="${NW-40}" height="${h}" rx="19" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+  else if(a.tip=="gc")o+=`<path d="M${cx-NW/2+14} ${yy}H${cx+NW/2}L${cx+NW/2-14} ${yy+h}H${cx-NW/2}z" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+  else if(a.tip=="karar")o+=`<path d="M${cx} ${yy}L${cx+NW/2} ${yy+h/2}L${cx} ${yy+h}L${cx-NW/2} ${yy+h/2}z" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+  else o+=`<rect x="${cx-NW/2}" y="${yy}" width="${NW}" height="${h}" rx="4" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+  o+=`<text x="${cx}" y="${yy+h/2+5}" ${F} font-size="${a.soru?18:t.length>24?11:13}" font-weight="bold" text-anchor="middle" fill="${a.soru?"#e8590c":"#212529"}">${esc(t)}</text>`;
+  if(i<A.length-1){o+=arr(cx,yy+h,cx,yy+h+GAP);if(a.tip=="karar")o+=`<text x="${cx+8}" y="${yy+h+15}" ${F} font-size="11" font-weight="bold" fill="#2b8a3e">Evet</text>`}
+  if(a.tip=="karar"&&a.hayir){const bx=cx+NW/2+46,bw=W-bx-8;o+=arr(cx+NW/2,yy+h/2,bx,yy+h/2)+`<text x="${cx+NW/2+6}" y="${yy+h/2-6}" ${F} font-size="11" font-weight="bold" fill="#c92a2a">Hayır</text>`+
+   `<rect x="${bx}" y="${yy+h/2-NH/2}" width="${bw}" height="${NH}" rx="4" fill="#d0ebff" stroke="#495057" stroke-width="2"/>`;
+   sar(a.hayir,Math.floor(bw/6.6)).slice(0,2).forEach((l,k,L)=>o+=`<text x="${bx+bw/2}" y="${yy+h/2+4+(k-(L.length-1)/2)*13}" ${F} font-size="11" font-weight="bold" text-anchor="middle" fill="#212529">${esc(l)}</text>`);
+   const ny=Y[i+1]?Y[i+1][0]+Y[i+1][1]+GAP/2:yy+h+GAP/2;if(Y[i+2]||Y[i+1]){const jy=Y[i+1][0]+Y[i+1][1]+GAP/2;o+=`<path d="M${bx+bw/2} ${yy+h/2+NH/2}V${jy}H${cx+3}" fill="none" stroke="#495057" stroke-width="2"/><path d="M${cx+11} ${jy-5}L${cx+3} ${jy}L${cx+11} ${jy+5}" fill="none" stroke="#495057" stroke-width="2"/>`}}
+  if(a.tip=="karar"&&a.geri!=null){const [ty,th]=Y[a.geri],rx=cx+NW/2+34;o+=`<path d="M${cx+NW/2} ${yy+h/2}H${rx}V${ty+th/2}H${cx+NW/2+2}" fill="none" stroke="#495057" stroke-width="2"/><path d="M${cx+NW/2+10} ${ty+th/2-5}L${cx+NW/2+2} ${ty+th/2}L${cx+NW/2+10} ${ty+th/2+5}" fill="none" stroke="#495057" stroke-width="2"/>`+
+   `<text x="${cx+NW/2+4}" y="${yy+h/2-6}" ${F} font-size="11" font-weight="bold" fill="#c92a2a">Hayır</text>`}});
+ return svg(W,H,`<rect width="${W}" height="${H}" fill="#fff"/>`+o+(g.baslik?"":""))}
+
+window.GORSEL=function(g){if(!g)return"";return({tablo,grafik,ses,sira,cizim,telefon,klasor,veriseti,pencere,agsema,akis})[g.tur](g)};
 })();

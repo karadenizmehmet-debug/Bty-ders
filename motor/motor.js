@@ -75,7 +75,7 @@ function sigdir(L,s){L.forEach(c=>{for(let k=0;k<8&&c.scrollHeight>c.clientHeigh
 
 function gloss(){
 const part=W.slice(gi*WP,gi*WP+WP);
-Z.innerHTML=`<h2>📚 Sözlük <span class="pg">${gi+1} / ${WN}</span></h2><div class="wg">`+part.map(w=>`<div class="wc"><b>${w[0]}</b><p>${w[1]}</p><span>💬 ${w[2]}</span></div>`).join("")+`</div>`;
+Z.innerHTML=`<h2>📚 Sözlük <span class="pg">${gi+1} / ${WN}</span></h2><div class="wg">`+part.map(w=>`<div class="wc"><b>${w[0]}</b><p>${w[1]}</p><span>💬 ${w[2]}</span></div>`).join("")+`</div>`;sigdir(Z.querySelectorAll(".wc"),"b,p,span");
 $("#pv").disabled=false;$("#nx").disabled=false;$("#nx").textContent=gi==WN-1?"Sorulara Geç ▶":"İleri ▶";
 dots(WN,gi,()=>"",i=>{gi=i;draw()});}
 
