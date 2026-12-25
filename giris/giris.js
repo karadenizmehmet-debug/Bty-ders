@@ -1,5 +1,5 @@
 /* Giriş sayfası · ders ve yazılı seçimi. © Mehmet Karadeniz, 2026-2027 */
-document.body.insertAdjacentHTML("afterbegin",`<header><h1>💻 BTY Yazılıya Hazırlık</h1><span class="ver" id="ver"></span><button class="btn" id="geri" hidden>◀ Dersler</button><button class="btn" id="ogr" title="Öğretmen paneli" aria-label="Öğretmen paneli">🔑</button><button class="btn" id="paylas"></button><button class="btn" id="tema"></button><button class="btn" id="fs" title="Tam ekran" aria-label="Tam ekran">⛶</button></header>
+document.body.insertAdjacentHTML("afterbegin",`<header><h1>BTY Yazılıya Hazırlık</h1><span class="ver" id="ver"></span><button class="btn" id="geri" hidden>◀ Dersler</button><button class="btn" id="ogr" title="Öğretmen paneli" aria-label="Öğretmen paneli">🔑</button><button class="btn" id="paylas"></button><button class="btn" id="tema"></button><button class="btn" id="fs" title="Tam ekran" aria-label="Tam ekran">⛶</button></header>
 <main id="ana"></main>
 <footer>© Mehmet Karadeniz, 2026-2027</footer>`);
 (function(){
