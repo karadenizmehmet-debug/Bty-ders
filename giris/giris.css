@@ -96,3 +96,7 @@ footer{font-size:13px;opacity:.75}
 #omod{background:rgba(0,0,0,.55)}#omod .okut{border:0;border-radius:36px;padding:28px 24px}#omod h3{font-size:27px;letter-spacing:-.6px}#omod input[type=password]{border:0;border-radius:18px;background:rgba(255,255,255,.1)}#omod .ode{border-radius:22px;padding:14px 16px}
 @media (max-width:600px){.ver{flex:1 1 50%}.card{min-height:250px}.card .em{font-size:96px}.yz .card .em{font-size:84px}}
 .card{min-height:270px}.card .em{font-size:100px}
+/* Başlık telefonda tek satır: düğmeler küçülür, tam ekran düğmesi yalnız geniş ekranda */
+#geri i{font-style:normal;margin-right:7px}header #geri{display:inline-flex;align-items:center}header #geri[hidden]{display:none}
+@media (max-width:600px){header{flex-wrap:nowrap;gap:6px}header h1{flex:0 1 auto;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ver{flex:0 0 auto;font-size:12px}
+header .btn,header #ogr,header #tema,header #paylas{flex:none;width:36px;height:36px;padding:0}header #fs{display:none}header #geri{order:-1;justify-content:center}#geri span{display:none}#geri i{margin:0 2px 0 0}}
