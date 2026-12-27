@@ -295,7 +295,7 @@ try{
   if(hasG&&pdfGv&&pc.n==2)for(const k of[1.6,1.4,1.2]){d=await dene(Object.assign({},L,{gh:L.gh*k}));if(d.c.n<=2){blob=d.b;break}}
   break}
  await saveFile(B.dosya+(Y?(withA?"_Cevap_Anahtari":"_Yazili_Kagidi"):(withA?"_Soru_Cevap":"_Sorular")+(lvl?"_"+lvl:""))+(hasG&&!pdfGv?"_Gorselsiz":"")+".pdf",blob);
- toast(pc.n>2?"PDF indirildi (çok soru seçildiği için "+pc.n+" sayfa).":lvl&&HAS_OC?"PDF indirildi ✅ Dağılım: "+SEN.map((n,o)=>OC[o].slice(4)+"→"+n).join(" · "):"PDF indirildi ✅");
+ toast(pc.n>2?"PDF indirildi (çok soru seçildiği için "+pc.n+" sayfa).":lvl&&HAS_OC?"PDF indirildi ✅ Dağılım: "+SEN.map((n,o)=>OC[o].replace(/^[A-ZÇĞİÖŞÜ]+\.?/,"")+"→"+n).join(" · "):"PDF indirildi ✅");
 }catch(e){toast(e&&e.code=="declined"?"İndirme iptal edildi.":e&&e.code=="rate_limited"?"Biraz bekleyip tekrar deneyin.":"PDF oluşturulamadı. İnternet bağlantısını kontrol edip tekrar deneyin.")}
 finally{busy=false}}
 
