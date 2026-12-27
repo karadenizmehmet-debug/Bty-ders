@@ -50,8 +50,11 @@ function ac(){
 async function indir(kok){
  kok=kok||"";
  const al=async yol=>{const r=await fetch(kok+yol+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(yol);return r.text()};
- const ad=["surum.js","katalog.js","giris/giris.css","giris/giris.js","motor/motor.css","motor/motor.js","motor/gorsel.js","motor/istasyon.js","motor/sunu.js","motor/lib/pdfmake.min.js","motor/lib/vfs_fonts.js"];
+ const ad=["surum.js","katalog.js","giris/giris.css","giris/giris.js","motor/motor.css","motor/temalar.css","motor/motor.js","motor/gorsel.js","motor/istasyon.js","motor/sunu.js","motor/lib/pdfmake.min.js","motor/lib/vfs_fonts.js"];
  const F={};await Promise.all(ad.map(async a=>F[a]=await al(a)));
+ /* Tema yazı tipleri dosyanın içine gömülür */
+ const b64=async yol=>{const r=await fetch(kok+yol);if(!r.ok)throw new Error(yol);const d=new Uint8Array(await r.arrayBuffer());let t="";for(let i=0;i<d.length;i+=8192)t+=String.fromCharCode.apply(null,d.subarray(i,i+8192));return btoa(t)};
+ for(const y of new Set(F["motor/temalar.css"].match(/yazi\/[\w-]+\.woff2/g)))F["motor/temalar.css"]=F["motor/temalar.css"].split(y).join("data:font/woff2;base64,"+await b64("motor/"+y));
  const V={},IS={},SN={};
  for(const d of DERSLER)for(const y of YAZILILAR)if(d.hazir[y.id]){const k=d.id+"/"+y.id;V[k]=await al("dersler/"+k+"/veri.js");try{IS[k]=await al("dersler/"+k+"/istasyon.js")}catch(x){}if(/\bsunu:\s*true/.test(V[k]))SN[k]=await al("dersler/"+k+"/sunu.js")}
  const surum=(F["surum.js"].match(/SURUM\s*=\s*"([^"]+)"/)||[])[1]||"";
@@ -60,6 +63,7 @@ async function indir(kok){
 <meta name="author" content="Mehmet Karadeniz, 2026-2027"><meta name="copyright" content="Mehmet Karadeniz, 2026-2027">
 <title>BTY Yazılıya Hazırlık (${surum})</title>
 <style>${F["giris/giris.css"]}
+${F["motor/temalar.css"]}
 #ders{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:40;background:var(--bg)}</style>
 </head><body style="background:#0f1226;color:#f3f4ff">
 <!-- Çevrimdışı paket: ${new Date().toLocaleString("tr-TR")} · ${surum} · © Mehmet Karadeniz, 2026-2027 -->
@@ -68,7 +72,7 @@ async function indir(kok){
 <script>${guvenli(F["motor/lib/pdfmake.min.js"])}</script>
 <script>${guvenli(F["motor/lib/vfs_fonts.js"])}</script>
 <script>
-var PAKET={css:${dize(F["motor/motor.css"])},surum:${dize(F["surum.js"])},gorsel:${dize(F["motor/gorsel.js"])},istasyon:${dize(F["motor/istasyon.js"])},sunu:${dize(F["motor/sunu.js"])},sn:{${Object.keys(SN).map(k=>JSON.stringify(k)+":"+dize(SN[k])).join(",")}},ist:{${Object.keys(IS).map(k=>JSON.stringify(k)+":"+dize(IS[k])).join(",")}},motor:${dize(F["motor/motor.js"])},veri:{${Object.keys(V).map(k=>JSON.stringify(k)+":"+dize(V[k])).join(",")}}};
+var PAKET={css:${dize(F["motor/motor.css"]+F["motor/temalar.css"])},surum:${dize(F["surum.js"])},gorsel:${dize(F["motor/gorsel.js"])},istasyon:${dize(F["motor/istasyon.js"])},sunu:${dize(F["motor/sunu.js"])},sn:{${Object.keys(SN).map(k=>JSON.stringify(k)+":"+dize(SN[k])).join(",")}},ist:{${Object.keys(IS).map(k=>JSON.stringify(k)+":"+dize(IS[k])).join(",")}},motor:${dize(F["motor/motor.js"])},veri:{${Object.keys(V).map(k=>JSON.stringify(k)+":"+dize(V[k])).join(",")}}};
 </script>
 <script>${guvenli(F["giris/giris.js"])}</script>
 <script>

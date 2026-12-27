@@ -1,5 +1,5 @@
 /* Giriş sayfası · ders ve yazılı seçimi. © Mehmet Karadeniz, 2026-2027 */
-document.body.insertAdjacentHTML("afterbegin",`<header><h1>BTY Yazılıya Hazırlık</h1><span class="ver" id="ver"></span><button class="ib" id="ogr" title="Öğretmen paneli" aria-label="Öğretmen paneli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7 20 3M16 7l3 3"/></svg></button><button class="ib" id="paylas"></button><button class="ib" id="tema"></button><button class="ib" id="fs" title="Tam ekran" aria-label="Tam ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button></header>
+document.body.insertAdjacentHTML("afterbegin",`<header><h1>BTY Yazılıya Hazırlık</h1><span class="ver" id="ver"></span><button class="ib" id="ogr" title="Öğretmen paneli" aria-label="Öğretmen paneli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7 20 3M16 7l3 3"/></svg></button><button class="ib" id="tsr" title="Tasarım seç" aria-label="Tasarım seç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.6-2.2-.6-1.7.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10Z"/><path d="M7.5 12h.01M9.5 7.8h.01M14.5 7.8h.01" stroke-width="2.8"/></svg></button><button class="ib" id="paylas"></button><button class="ib" id="tema"></button><button class="ib" id="fs" title="Tam ekran" aria-label="Tam ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button></header>
 <main id="ana"></main>
 <footer>© Mehmet Karadeniz, 2026-2027</footer>`);
 (function(){
@@ -40,5 +40,10 @@ function sifre(){
  m.querySelector("#ogi").onclick=dene;i.onkeydown=e=>{if(e.key==="Enter")dene()};m.querySelector("#oip").onclick=()=>m.remove()}
 const panel=()=>BTY_AYAR.panel(()=>{M=BTY_AYAR.oku();ciz()});
 ogr.onclick=()=>BTY_AYAR.ogretmen()?panel():sifre();
+/* ---------- Tasarım seçimi ---------- */
+document.getElementById("tsr").onclick=()=>{
+ const m=modal(`<h3>Tasarım seç</h3><div class="tsl" role="radiogroup" aria-label="Tasarım">${TASARIMLAR.map(t=>`<button class="ts" role="radio" data-t="${t.id}"><span class="tso t-${t.id}" aria-hidden="true" style="background:${t.r[0]};color:${t.r[4]}"><b>5</b><i style="background:${t.r[1]}"></i><i style="background:${t.r[3]}"></i><i style="background:${t.r[2]}"></i></span><span>${t.ad}</span></button>`).join("")}</div><div class="oal"><button class="btn ok" id="tsk">Tamam</button></div>`);
+ const L=[...m.querySelectorAll(".ts")],isa=()=>L.forEach(b=>b.setAttribute("aria-checked",b.dataset.t===btyTasarim()));
+ isa();L.forEach(b=>b.onclick=()=>{btyTasarimSec(b.dataset.t);isa()});m.querySelector("#tsk").onclick=()=>m.remove()};
 document.getElementById("fs").onclick=()=>{const d=document,e=d.documentElement;try{const on=d.fullscreenElement||d.webkitFullscreenElement;const p=on?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(()=>{})}catch(x){}};
 })();

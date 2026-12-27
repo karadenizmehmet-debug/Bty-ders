@@ -92,3 +92,7 @@ PDF bölümü şifreyle açılır. Şifre kodda açık yazılmaz, yalnızca öze
 ## Lisans
 
 © Mehmet Karadeniz, 2026-2027. Tüm hakları saklıdır. Ayrıntı için [LICENSE](LICENSE) dosyasına bak.
+
+## Tasarım temaları
+
+Giriş sayfasındaki palet düğmesi altı tasarımdan birini seçtirir: Klasik, Kareli defter, Metro hattı, Renkli afiş, Sakin liste, Bitbit ile oyun. Seçim yalnızca o cihazda saklanır ve bütün sayfalarda geçerlidir. Hiç seçim yapılmamış cihazlarda `surum.js` içindeki `VARSAYILAN_TASARIM` kullanılır. Kurallar `motor/temalar.css`, yazı tipleri (OFL) `motor/yazi` klasöründedir.
