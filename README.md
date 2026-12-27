@@ -68,7 +68,7 @@ Giriş sayfasının en altındaki **HTML indir** düğmesi (PDF ile aynı şifre
 
 ## Yazılıları açıp kapatmak
 
-Giriş sayfasındaki 🔑 düğmesi ya da ders sayfasındaki PDF bölümünde **Yazılıları aç / kapat** düğmesi (ikisi de şifreli) her yazılıyı öğrencilere açar ya da kapatır. Ayar Firestore'da `ayar/yazililar` belgesinde tutulur (`giris/ayar.js`); veritabanı ve kuralları açılmamışsa pencere bunu söyler ve her yazılı açık kalır.
+Giriş sayfasındaki 🔑 düğmesi ya da ders sayfasındaki PDF bölümünde **Yazılıları aç / kapat** düğmesi (ikisi de şifreli) her yazılıyı öğrencilere açar ya da kapatır. Ayar Firestore'da `ayar/yazililar` belgesinde tutulur (`giris/ayar.js`); kayıt yoksa ya da veritabanı açılmamışsa `surum.js` içindeki `ACIK_YAZILILAR` listesi geçerlidir. Çevrimdışı HTML dosyasında her yazılı açıktır.
 
 ## PDF şifresi
 

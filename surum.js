@@ -1,5 +1,8 @@
 /* Sürüm etiketi: düzeltmede +0.0.1, yeni içerikte +0.1 artırılır (giriş sayfasında ve uygulamaların altında görünür). */
-const SURUM="v1.24";
+const SURUM="v1.25";
+/* Öğrencilere açık yazılılar (bütün sınıflar). Listede olmayan yazılı kilitli görünür.
+   "Yazılıları aç / kapat" penceresinden Firestore'a ayar kaydedilirse o ayar bu listenin önüne geçer. */
+const ACIK_YAZILILAR=["1-donem-2-yazili"];
 /* Koyu/açık tema: varsayılan koyu. Seçim bu cihazda "bty-tema" anahtarında tutulur. © Mehmet Karadeniz, 2026-2027 */
 (function(){var K="bty-tema",R=document.documentElement;
 function oku(){try{return localStorage.getItem(K)}catch(e){return null}}

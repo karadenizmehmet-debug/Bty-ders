@@ -294,10 +294,12 @@ else{const sc=document.createElement("script");sc.src=document.querySelector('sc
  const kapat=()=>{if(document.getElementById("kapali"))return;const d=document.createElement("div");d.id="kapali";
   d.innerHTML=`<div><div class="ki">🔒</div><h2>Bu yazılı şu an kapalı</h2><p>Öğretmenin açtığında kullanabilirsin.</p><a href="../../../">◀ Ana sayfaya dön</a></div>`;document.body.appendChild(d)};
  const ac=()=>{const d=document.getElementById("kapali");if(d)d.remove()};
- try{const c=JSON.parse(localStorage.getItem("bty-aktif"));if(c&&c[k]===false)kapat()}catch(e){}
+ /* Kayıtlı ayar varsa o, yoksa surum.js içindeki ACIK_YAZILILAR listesi geçerlidir */
+ const acikMi=m=>m&&typeof m[k]==="boolean"?m[k]:typeof ACIK_YAZILILAR==="undefined"||ACIK_YAZILILAR.indexOf(mt[2])>=0;
+ let c0=null;try{c0=JSON.parse(localStorage.getItem("bty-aktif"))}catch(e){}if(!acikMi(c0))kapat();
  const c2=new AbortController();setTimeout(()=>c2.abort(),5000);
  fetch("https://firestore.googleapis.com/v1/projects/bty-ders2026/databases/(default)/documents/ayar/yazililar?t="+Date.now(),{signal:c2.signal,cache:"no-store"})
   .then(r=>r.status===404?{}:r.ok?r.json():Promise.reject()).then(j=>{const f=(((j.fields||{}).aktif||{}).mapValue||{}).fields||{},m={};
-   for(const x in f)m[x]=!!f[x].booleanValue;try{localStorage.setItem("bty-aktif",JSON.stringify(m))}catch(e){}m[k]===false?kapat():ac()}).catch(()=>{});
+   for(const x in f)m[x]=!!f[x].booleanValue;try{localStorage.setItem("bty-aktif",JSON.stringify(m))}catch(e){}acikMi(m)?ac():kapat()}).catch(()=>{});
 })();
 })();

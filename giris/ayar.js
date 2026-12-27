@@ -1,8 +1,8 @@
 /* ============================================================
    Yazılıların açık / kapalı ayarı (öğretmen paneli)
    Ayar Firebase Firestore'da tek belgede tutulur: ayar/yazililar
-   "aktif" alanı: { "ders:yazılı": true|false }. Listede olmayan yazılı açıktır.
-   Firestore'a ulaşılamazsa son bilinen ayar, o da yoksa hepsi açık kullanılır.
+   "aktif" alanı: { "ders:yazılı": true|false }. Kayıtta olmayan yazılı için
+   surum.js içindeki ACIK_YAZILILAR listesi geçerlidir. Firestore'a ulaşılamazsa son bilinen ayar kullanılır.
    Çevrimdışı HTML paketinde ayar uygulanmaz (her şey açık).
    © Mehmet Karadeniz, 2026-2027
    ============================================================ */
@@ -36,7 +36,8 @@ window.BTY_AYAR=(function(){
   yaz(m);
  }
  const anahtar=(ders,yazili)=>ders+":"+yazili;
- const acik=(m,ders,yazili)=>paket()||!m||m[anahtar(ders,yazili)]!==false;
+ const acik=(m,ders,yazili)=>{if(paket())return true;const v=m&&m[anahtar(ders,yazili)];
+  return typeof v==="boolean"?v:typeof ACIK_YAZILILAR==="undefined"||ACIK_YAZILILAR.indexOf(yazili)>=0};
  const ogretmen=()=>{try{return sessionStorage.getItem("bty-ogretmen")==="1"}catch(e){return false}};
  const ogretmenOl=()=>{try{sessionStorage.setItem("bty-ogretmen","1")}catch(e){}};
  /* ---------- Yazılıları aç / kapat penceresi ----------
@@ -56,7 +57,7 @@ window.BTY_AYAR=(function(){
 :root[data-theme="light"] #ypn .yk{background:#fff;color:#171a3a;border-color:#14162e26}:root[data-theme="light"] #ypn p,:root[data-theme="light"] #ypn .yu,:root[data-theme="light"] #ypn .yn{color:#33385c}:root[data-theme="light"] #ypn .yd{background:#14162e0a}
 :root[data-theme="light"] #ypn .ys{border-color:#14162e26}:root[data-theme="light"] #ypn .ys i{background:#14162e40}:root[data-theme="light"] #ypn .ys[aria-checked="true"] i{background:#0f8a5f}:root[data-theme="light"] #ypn .ys em{color:#b4233f}:root[data-theme="light"] #ypn .ys[aria-checked="true"] em{color:#0f8a5f}
 :root[data-theme="light"] #ypn .yb button{color:#171a3a;background:#14162e14}:root[data-theme="light"] #ypn .yb .yo{color:#fff;background:#0f8a5f}`;
- const KUR="Kurulum eksik: Firebase'de bty-ders2026 projesinde Firestore veritabanı ve kuralları açılmadan ayar kaydedilemez.";
+ const KUR="Kurulum eksik: Firebase'de bty-ders2026 projesinde Firestore veritabanı ve kuralları açılmadan bu pencereden kayıt yapılamaz. Sitenin içindeki liste geçerlidir.";
  async function panel(bitti){
   if(paket()||document.getElementById("ypn"))return;
   ogretmenOl();
@@ -69,7 +70,7 @@ window.BTY_AYAR=(function(){
   addEventListener("keydown",tus,true);q("[data-x]").onclick=cik;m.onclick=e=>{if(e.target===m)cik()};
   const mm=await al()||{},uy=q(".yu");
   if(durum!=="ok"){uy.hidden=false;uy.textContent="⚠️ "+(durum==="kurulum"?KUR:"Ayar sunucusuna ulaşılamadı. İnternet bağlantısını kontrol et; okul ağı da engelliyor olabilir.")}
-  q(".yl").innerHTML=DERSLER.map(d=>'<div class="yd"><b>'+d.emoji+" "+d.ad+'</b><div class="yg">'+YAZILILAR.filter(y=>d.hazir[y.id]).map(y=>'<button class="ys" role="switch" data-a="'+anahtar(d.id,y.id)+'" aria-checked="'+(mm[anahtar(d.id,y.id)]!==false)+'"><span>'+y.ad+"</span><em></em><i></i></button>").join("")+"</div></div>").join("");
+  q(".yl").innerHTML=DERSLER.map(d=>'<div class="yd"><b>'+d.emoji+" "+d.ad+'</b><div class="yg">'+YAZILILAR.filter(y=>d.hazir[y.id]).map(y=>'<button class="ys" role="switch" data-a="'+anahtar(d.id,y.id)+'" aria-checked="'+acik(mm,d.id,y.id)+'"><span>'+y.ad+"</span><em></em><i></i></button>").join("")+"</div></div>").join("");
   const L=[...m.querySelectorAll(".ys")],koy=(b,v)=>{b.setAttribute("aria-checked",v);b.querySelector("em").textContent=v?"Açık":"Kapalı"},ac=b=>b.getAttribute("aria-checked")==="true";
   const degisti=()=>{kay.disabled=false;not.textContent="Değişiklik var. Uygulamak için Kaydet'e bas."};
   L.forEach(b=>{koy(b,ac(b));b.onclick=()=>{koy(b,!ac(b));degisti()}});
