@@ -194,7 +194,6 @@ body.port,html:has(body.port){touch-action:pan-y}
 :root[data-theme="light"] #pwi{background:#eef0fa;border-color:#14162e33}
 .tema-dugme{font-size:16px;padding:8px 13px}
 .port #top{position:relative}
-.port #top #tema{position:absolute;right:0;top:-3px;flex-direction:row;padding:4px 9px;font-size:16px;border-radius:14px}
 .port #top h1{padding:0 40px}
 
 /* Öğretmenin kapattığı yazılı */
