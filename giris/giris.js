@@ -34,22 +34,9 @@ function modal(html){const m=document.createElement("div");m.id="omod";m.innerHT
 function sifre(){
  const m=modal(`<h3>🔑 Öğretmen girişi</h3><input id="osf" type="password" inputmode="numeric" autocomplete="off" placeholder="Şifre"><p class="oer" id="oer" hidden>Şifre yanlış.</p><div class="oal"><button class="btn" id="oip">Vazgeç</button><button class="btn ok" id="ogi">Giriş</button></div>`);
  const i=m.querySelector("#osf");i.focus();
- const dene=()=>{if(ohash("bty-ogretmen:"+i.value.trim())===OPWH){BTY_AYAR.ogretmenOl();m.remove();panel()}else{m.querySelector("#oer").hidden=false;i.value="";i.focus()}};
+ const dene=()=>{if(ohash("bty-ogretmen:"+i.value.trim())===OPWH){m.remove();panel()}else{m.querySelector("#oer").hidden=false;i.value="";i.focus()}};
  m.querySelector("#ogi").onclick=dene;i.onkeydown=e=>{if(e.key==="Enter")dene()};m.querySelector("#oip").onclick=()=>m.remove()}
-async function panel(){
- const m=modal(`<h3>🔑 Yazılıları aç / kapat</h3><p class="oac">Kapalı yazılılar öğrencilere soluk görünür ve açılmaz.</p><div id="oli">Ayar okunuyor…</div>
- <div class="oal"><button class="btn" id="oha">Hepsini aç</button><button class="btn" id="ohk">Hepsini kapat</button><span style="flex:1"></span><button class="btn" id="oip">Kapat</button><button class="btn ok" id="oka">Kaydet</button></div><p class="oac" id="odu"></p>`);
- const mm=await BTY_AYAR.al()||{},li=m.querySelector("#oli"),du=m.querySelector("#odu");
- li.innerHTML=DERSLER.map(d=>`<div class="ode"><b>${d.emoji} ${esc(d.ad)}</b>`+YAZILILAR.filter(y=>d.hazir[y.id]).map(y=>{const k=BTY_AYAR.anahtar(d.id,y.id);
-  return `<label class="osw"><input type="checkbox" data-k="${esc(k)}" ${mm[k]===false?"":"checked"}><span>${esc(y.ad)}</span></label>`}).join("")+`</div>`).join("");
- const kutular=()=>[...li.querySelectorAll("input[data-k]")];
- m.querySelector("#oha").onclick=()=>kutular().forEach(c=>c.checked=true);
- m.querySelector("#ohk").onclick=()=>kutular().forEach(c=>c.checked=false);
- m.querySelector("#oip").onclick=()=>{m.remove();goster()};
- m.querySelector("#oka").onclick=async()=>{const yeni={};kutular().forEach(c=>yeni[c.dataset.k]=c.checked);du.textContent="Kaydediliyor…";
-  try{await BTY_AYAR.kaydet(yeni);M=yeni;du.textContent="✅ Kaydedildi. Öğrenciler sayfayı yenileyince yeni ayarı görür.";goster()}
-  catch(e){du.textContent="❌ Kaydedilemedi ("+e.message+"). Firebase'de Firestore açılmamış ya da kuralları eklenmemiş olabilir."}};
-}
+const panel=()=>BTY_AYAR.panel(()=>{M=BTY_AYAR.oku();goster()});
 ogr.onclick=()=>BTY_AYAR.ogretmen()?panel():sifre();
 document.getElementById("fs").onclick=()=>{const d=document,e=d.documentElement;try{const on=d.fullscreenElement||d.webkitFullscreenElement;const p=on?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(()=>{})}catch(x){}};
 })();

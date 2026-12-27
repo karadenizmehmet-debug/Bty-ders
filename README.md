@@ -15,6 +15,7 @@ motor/
   motor.js            Ortak kod (tüm uygulamalar bunu kullanır)
   motor.css           Ortak tasarım
   istasyon.js         Pekiştirme İstasyonu çizicisi
+  sunu.js             Resimli konu anlatımı çizicisi (çizimler ve maskot)
 dersler/
   5-sinif/1-donem-1-yazili/      index.html + veri.js + istasyon.js
   6-sinif/1-donem-1-yazili/      index.html + veri.js + istasyon.js
@@ -32,8 +33,12 @@ Yazılı klasör adları: `1-donem-1-yazili`, `1-donem-2-yazili`, `2-donem-1-yaz
 3. `veri.js` dosyasını yaz (var olan bir `veri.js` örnek alınabilir):
    - `BILGI` – ders adı, yazılı adı, emoji, PDF başlığı, PDF dosya adı ön eki
    - `S` – konu özeti sayfaları, `W` – sözlük, `Q` – sorular
-   - `OC`, `OCN`, `SEN` (isteğe bağlı) – öğrenme çıktıları ve 10 soruluk sınav dağılımı. Tanımlanırsa Basit / Orta / Zor PDF'leri bu dağılıma birebir uyar.
+   - `OC`, `OCN`, `SEN` (isteğe bağlı) – öğrenme çıktıları ve sınavdaki soru dağılımı (zümrenin seçtiği senaryo; toplam 7, 10 gibi olabilir). Tanımlanırsa Basit / Orta / Zor PDF'leri bu dağılıma birebir uyar.
 4. `katalog.js` içinde o dersin `hazir` listesine yazılıyı ekle: `"1-donem-2-yazili":true`
+
+## Resimli konu anlatımı
+
+`veri.js` içinde `BILGI.sunu:true` olan yazılılarda "Konu" sekmesi resimli slaytları açar; `S` dizisindeki kartlar "Kısa Özet" olur. Slaytlar aynı klasördeki `sunu.js` dosyasındadır (`SUNU_VERI`; alanlar `motor/sunu.js` başında yazılıdır). `sunu` alanı yoksa yalnızca konu özeti gösterilir.
 
 ## Pekiştirme İstasyonu
 
@@ -60,6 +65,10 @@ Ana ekrandaki **🎯 Pekiştirme İstasyonu** düğmesi (ve üstteki İstasyon s
 ## Çevrimdışı HTML
 
 Giriş sayfasının en altındaki **HTML indir** düğmesi (PDF ile aynı şifre) tüm dersleri tek bir `.html` dosyası olarak indirir (`giris/paket.js`). Dosya internet olmadan, çift tıklanarak açılır; PDF indirme de içinde çalışır.
+
+## Yazılıları açıp kapatmak
+
+Giriş sayfasındaki 🔑 düğmesi ya da ders sayfasındaki PDF bölümünde **Yazılıları aç / kapat** düğmesi (ikisi de şifreli) her yazılıyı öğrencilere açar ya da kapatır. Ayar Firestore'da `ayar/yazililar` belgesinde tutulur (`giris/ayar.js`); veritabanı ve kuralları açılmamışsa pencere bunu söyler ve her yazılı açık kalır.
 
 ## PDF şifresi
 

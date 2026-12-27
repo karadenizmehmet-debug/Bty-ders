@@ -327,12 +327,12 @@ function sunum(g,W,y){const S=g.slaytlar||["Başlık"],a=g.aktif||0,LW=92,th=48,
  (s.maddeler||[]).forEach(m=>{o+=`<circle cx="${sx+18}" cy="${yy-4}" r="3" fill="#e8590c"/><text x="${sx+28}" y="${yy}" ${F} font-size="13" fill="#212529">${esc(m)}</text>`;yy+=22});
  if(s.resim)o+=`<rect x="${sx+MW-110}" y="${sy+MH-80}" width="96" height="66" rx="4" fill="#d3f9d8"/><path d="M${sx+MW-104} ${sy+MH-20}l26-30 18 18 12-10 30 22z" fill="#40c057"/><circle cx="${sx+MW-34}" cy="${sy+MH-62}" r="8" fill="#ffd43b"/>`;
  return {o,y:y+H}}
-/* resim: sahne (manzara), kirp:true, katmanlar:[..], boyut:"1920 × 1080" , piksel:true */
+/* resim: sahne (manzara), yazi, yaziBoyut, yaziRenk, yaziCizgi, kirp:true, katmanlar:[..], boyut:"1920 × 1080" , piksel:true */
 function resim(g,W,y){const KW=g.katmanlar?110:0,CW=W-KW,H=g.yukseklik||170;
  let o=`<rect x="0" y="${y}" width="${CW}" height="${H}" fill="#868e96"/>`;const cx=20,cy=y+14,cw=CW-40,ch=H-28;
  o+=`<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="#a5d8ff"/><circle cx="${cx+cw-40}" cy="${cy+30}" r="16" fill="#ffd43b"/>`+
   `<path d="M${cx} ${cy+ch}l${cw*0.28} ${-ch*0.6} ${cw*0.2} ${ch*0.35} ${cw*0.22} ${-ch*0.45} ${cw*0.3} ${ch*0.7}z" fill="#5c940d"/><rect x="${cx}" y="${cy+ch-16}" width="${cw}" height="16" fill="#82c91e"/>`;
- if(g.yazi)o+=`<text x="${cx+cw/2}" y="${cy+26}" ${F} font-size="${g.yaziBoyut||18}" font-weight="bold" text-anchor="middle" fill="${g.yaziRenk||"#fff"}" stroke="#1c3d7a" stroke-width=".6">${esc(g.yazi)}</text>`;
+ if(g.yazi)o+=`<text x="${cx+cw/2}" y="${cy+26}" ${F} font-size="${g.yaziBoyut||18}" font-weight="bold" text-anchor="middle" fill="${g.yaziRenk||"#fff"}" stroke="${g.yaziCizgi||"#1c3d7a"}" stroke-width=".6">${esc(g.yazi)}</text>`;
  if(g.kirp)o+=`<rect x="${cx+cw*0.18}" y="${cy+ch*0.12}" width="${cw*0.6}" height="${ch*0.76}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 4"/><rect x="${cx}" y="${cy}" width="${cw*0.18}" height="${ch}" fill="#000" fill-opacity=".45"/><rect x="${cx+cw*0.78}" y="${cy}" width="${cw*0.22}" height="${ch}" fill="#000" fill-opacity=".45"/>`;
  if(g.katmanlar){o+=`<rect x="${CW}" y="${y}" width="${KW}" height="${H}" fill="#f1f3f5"/><text x="${CW+8}" y="${y+16}" ${F} font-size="11" font-weight="bold" fill="#343a40">Katmanlar</text>`;
   g.katmanlar.forEach((k,i)=>{const yy=y+24+i*28;o+=`<rect x="${CW+6}" y="${yy}" width="${KW-12}" height="24" rx="4" fill="#fff" stroke="#ced4da"/><rect x="${CW+11}" y="${yy+5}" width="14" height="14" fill="#a5d8ff" stroke="#868e96"/><text x="${CW+30}" y="${yy+16}" ${F} font-size="10.5" fill="#212529">${esc(k)}</text>`})}
