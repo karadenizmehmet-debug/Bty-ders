@@ -38,11 +38,11 @@ Yazılı klasör adları: `1-donem-1-yazili`, `1-donem-2-yazili`, `2-donem-1-yaz
 
 ## Resimli konu anlatımı
 
-`veri.js` içinde `BILGI.sunu:true` olan yazılılarda "Konu" sekmesi resimli slaytları açar; `S` dizisindeki kartlar "Kısa Özet" olur. Slaytlar aynı klasördeki `sunu.js` dosyasındadır (`SUNU_VERI`; alanlar `motor/sunu.js` başında yazılıdır). `sunu` alanı yoksa yalnızca konu özeti gösterilir.
+`veri.js` içinde `BILGI.sunu:true` olan yazılılarda "Konu" sekmesi resimli slaytları açar; `S` dizisindeki kartlar "Kısa özet" olur. Slaytlar aynı klasördeki `sunu.js` dosyasındadır (`SUNU_VERI`; alanlar `motor/sunu.js` başında yazılıdır). `sunu` alanı yoksa yalnızca konu özeti gösterilir.
 
 ## Pekiştirme İstasyonu
 
-Başlangıç ekranındaki **Pekiştirme istasyonu** düğmesi (ve İstasyon sekmesi) öğrencinin konuyu anlaması için 7 etkinlik açar: Bilim Dedektifi, Doğru mu Yanlış mı, Test, Eşleştirme, Boşluk Doldurma, Sıralama, Klasik Sorular. Her etkinlikte en çok 3 yıldız kazanılır (%50 → 1, %75 → 2, %90 → 3); yıldızlar tarayıcıda saklanır. PDF yoktur.
+Ana ekrandaki **İstasyonda pekiştir** adımı (ve üstteki İstasyon sekmesi) öğrencinin konuyu anlaması için 7 etkinlik açar: Bilim Dedektifi, Doğru mu Yanlış mı, Test, Eşleştirme, Boşluk Doldurma, Sıralama, Klasik Sorular. Her etkinlikte en çok 3 yıldız kazanılır (%50 → 1, %75 → 2, %90 → 3); yıldızlar tarayıcıda saklanır. PDF yoktur.
 
 İçerik her yazılı klasöründeki `istasyon.js` dosyasındadır (`IST` nesnesi; alanlar `motor/istasyon.js` başında yazılıdır). Dosya yoksa düğme "henüz hazır değil" uyarısı verir. Yeni bir yazılı eklerken `veri.js` ile birlikte `istasyon.js` de yazılabilir.
 
@@ -53,7 +53,7 @@ Başlangıç ekranındaki **Pekiştirme istasyonu** düğmesi (ve İstasyon sekm
 | `o` | Öğrenme çıktısı sırası (`OC` dizisindeki yeri) |
 | `d` | Zorluk: 1 basit, 2 orta, 3 zor |
 | `f` / `p` | Fikir sorusu; `p` cevap anahtarında yazılacak metin ("Öğrencinin kendi ifadeleri.") |
-| `s` | Menüde görünen kısa başlık |
+| `s` | Soru listesinde görünen kısa başlık |
 | `t` | Soru türü etiketi |
 | `q`, `h`, `a` | Soru, ipucu, cevap |
 | `g` | Soru görseli (isteğe bağlı): tablo, grafik, ses, sira, cizim, telefon, klasor, veriseti — ayrıntılar `motor/gorsel.js` başında |

@@ -16,84 +16,86 @@
 (function(){
 "use strict";
 const CSS=`
+:root{--noz:#45283f;--okx:#171b2f}:root[data-theme="light"]{--noz:#fbe3e8;--okx:#fff}
 .ihead{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex:none}
-.ipill{font:600 20px var(--yz);white-space:nowrap}
+.ihead h2{flex:1;margin:0}.ipill{font-weight:700;font-size:19px;white-space:nowrap}
 .ihead .sm{padding:8px 18px;font-size:17px}
-.ipg{margin-left:auto;font-weight:600;font-size:18px;color:var(--mut)}
+.ipg{margin-left:auto;font-weight:800;font-size:18px;color:var(--mut)}
 .ibar{height:6px;border-radius:6px;background:var(--card2);margin-bottom:12px;overflow:hidden;flex:none}
 .ibar i{display:block;height:100%;background:var(--ac);transition:width .3s}
 .ihub{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:12px;min-height:0}
-.iks{display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--tx);background:var(--card);border:2px solid transparent;border-radius:20px;padding:14px 16px;cursor:pointer;font-family:inherit;overflow:hidden;}
-.iks.nx{box-shadow:inset 0 0 0 2px var(--ac)}
-.iks .ii{width:52px;height:52px;border-radius:14px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
-.iks b{font-size:22px}
-.iks p{font-size:16px;line-height:1.35;color:var(--mut)}
-.iks .im{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:600 14px var(--yz)}
-.iks .is{font-size:20px;color:var(--ok);letter-spacing:2px}
+.ik{display:flex;flex-direction:column;gap:5px;text-align:left;color:var(--tx);background:var(--card);border:0;border-radius:20px;padding:18px 20px;cursor:pointer;font-family:inherit;overflow:hidden}
+.ik:hover{background:var(--card2)}
+.ik .ii{font-size:36px;line-height:1.1;margin-bottom:4px}
+.ik b{font-size:22px}.ik p{font-size:16.5px;line-height:1.38;color:var(--mut)}
+.ik .im{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--mut)}
+.ik .is{font-size:20px;color:var(--ac);letter-spacing:2px}:root[data-theme="light"] .ik .is{color:#b57a00}
 .ibody{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
-.itag{font-size:15px;color:var(--mut);align-self:flex-start}
+.itag{display:block;font-size:15px;font-weight:600;color:var(--mut);margin-bottom:2px}
 .iyon{font-size:17px;color:var(--mut)}
 .iq{font-size:25px;font-weight:700;line-height:1.3;text-wrap:balance}
 .iust{font-size:20px;line-height:1.4;background:var(--card);border:2px solid transparent;border-radius:16px;padding:12px 16px}
-.iust h3{font-size:22px;color:var(--ac2);margin-bottom:4px}
+.iust h3{font-size:22px;margin-bottom:4px}
 .iopt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .iopt.i2{grid-template-columns:1fr 1fr}
 .io{display:flex;align-items:center;gap:12px;text-align:left;font:600 20px/1.3 var(--yz);color:var(--tx);background:var(--card2);border:2px solid transparent;border-radius:16px;padding:12px 16px;cursor:pointer}
-.io .il{flex:none;width:36px;height:36px;border-radius:50%;background:var(--cz);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
-.io.ok{background:var(--card2);border-color:var(--ok)}.io.ok .il{background:var(--ok);color:var(--bg)}
-.io.no{background:var(--card2);border-color:var(--no);opacity:.75}.io.no .il{background:var(--no);color:var(--bg)}
+.io .il{flex:none;width:36px;height:36px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.io.ok{background:var(--okz);border-color:var(--ok)}.io.ok .il{background:var(--ok);color:var(--okx)}
+.io.no{background:var(--noz);border-color:var(--no);opacity:.75}.io.no .il{background:var(--no);color:var(--okx)}
 .io:disabled{cursor:default}
-.ifb{font-size:19px;line-height:1.4;border-radius:14px;padding:10px 14px;background:var(--card2);}
-.ifb.ok{background:var(--card2);}.ifb.no{background:var(--card2);}
+.ifb{font-size:19px;line-height:1.4;border-radius:14px;padding:10px 14px;background:var(--card2);border-left:0}
+.ifb.ok{background:var(--okz);}.ifb.no{background:var(--noz);}
 .iact{display:flex;justify-content:flex-end;gap:12px;margin-top:auto}
-.iact .go{padding:12px 28px;font-size:20px}
+.iact .go{padding:13px 30px;font-size:19px}
 .ivk{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;flex:1;min-height:0}
 .ivk>div{display:flex;flex-direction:column;gap:10px;min-width:0}
 .icl{display:flex;flex-direction:column;gap:8px}
-.icb{font:600 18px var(--yz);color:var(--hint);background:var(--card2);border:0;border-radius:14px;padding:12px 16px;cursor:pointer;text-align:left}
-.ict{font-size:18px;line-height:1.35;background:var(--card2);border-radius:12px;padding:10px 14px}
+.icb{font:700 18px var(--yz);color:var(--hint);background:var(--card2);border:2px dashed var(--hint);border-radius:14px;padding:10px 14px;cursor:pointer;text-align:left}
+.ict{font-size:18px;line-height:1.35;background:var(--card2);border-left:0;border-radius:12px;padding:10px 14px}
 .iem{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;flex:1;min-height:0}
 .ic{display:flex;flex-direction:column;gap:8px;min-width:0}
 .ie{flex:1;display:flex;align-items:center;text-align:left;font:600 18px/1.25 var(--yz);color:var(--tx);background:var(--card2);border:2px solid transparent;border-radius:14px;padding:6px 12px;cursor:pointer;min-height:44px}
 .ie.sel{border-color:var(--hint);background:var(--card2)}
-.ie.m{cursor:default;color:#151b2b;border-color:transparent}
+.ie.m{cursor:default;color:#22223b;border-color:transparent}
 .ie.bad,.ibl.bad,.isc.bad{animation:sk .35s}
 @keyframes sk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .ihv{display:flex;flex-wrap:wrap;gap:8px}
-.ich{font:600 19px var(--yz);color:var(--tx);background:var(--card2);border:2px solid transparent;border-radius:30px;padding:8px 18px;cursor:pointer}
+.ich{font:700 19px var(--yz);color:var(--tx);background:var(--card2);border:2px solid transparent;border-radius:30px;padding:8px 18px;cursor:pointer}
 .ich.sel{background:var(--card2);border-color:var(--hint)}.ich.u{opacity:.25;pointer-events:none}
 .ibs{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;justify-content:space-around}
 .ibr{font-size:21px;line-height:1.55;background:var(--card);border-radius:14px;padding:6px 14px;display:flex;align-items:center;gap:10px}
-.ibr .n{flex:none;font-weight:600;color:var(--ac2)}
-.ibl{display:inline-block;min-width:120px;vertical-align:middle;font:600 19px var(--yz);color:var(--hint);background:var(--card2);border:2px dashed var(--hint);border-radius:10px;padding:2px 12px;cursor:pointer;margin:0 4px}
-.ibl.sel{background:var(--card2);border-style:solid}.ibl.m{color:var(--bg);background:var(--ok);border:2px solid var(--ok);cursor:default}
+.ibr .n{flex:none;font-weight:800;color:var(--ac2)}
+.ibl{display:inline-block;min-width:120px;vertical-align:middle;font:700 19px var(--yz);color:var(--hint);background:var(--card2);border:2px dashed var(--hint);border-radius:10px;padding:2px 12px;cursor:pointer;margin:0 4px}
+.ibl.sel{background:var(--card2);border-style:solid}.ibl.m{color:var(--okx);background:var(--ok);border:2px solid var(--ok);cursor:default}
 .isr{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0}
 .isr>div{display:flex;flex-direction:column;gap:8px;min-width:0}
-.isl{font-size:15px;font-weight:600;color:var(--mut);}
-.isp{display:flex;align-items:center;gap:10px;min-height:46px;border:2px dashed var(--cz);border-radius:14px;padding:5px 12px;font-size:18px;color:var(--mut)}
-.isp .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--mut)}
-.isp.f{border:2px solid var(--ok);background:var(--card2);color:var(--tx)}.isp.f .n{background:var(--ok);color:var(--bg)}
+.isl{font-size:15px;font-weight:800;color:var(--mut)}
+.isp{display:flex;align-items:center;gap:10px;min-height:46px;border:2px dashed var(--line);border-radius:14px;padding:5px 12px;font-size:18px;color:var(--mut)}
+.isp .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--mut)}
+.isp.f{border:2px solid var(--ok);background:var(--okz);color:var(--tx)}.isp.f .n{background:var(--ok);color:var(--okx)}
 .isc{font:600 18px/1.25 var(--yz);text-align:left;color:var(--tx);background:var(--card2);border:2px solid transparent;border-radius:14px;padding:9px 14px;cursor:pointer;min-height:46px}
 .ikl{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
-.ikl textarea{width:100%;flex:1;min-height:90px;resize:none;font:400 19px/1.4 var(--yz);color:var(--tx);background:var(--card2);border:2px solid transparent;border-radius:14px;padding:10px 14px;-webkit-user-select:text;user-select:text}
+.ikl textarea{width:100%;flex:1;min-height:90px;resize:none;font:19px/1.4 var(--yz);color:var(--tx);background:var(--card2);border:2px solid transparent;border-radius:14px;padding:10px 14px;-webkit-user-select:text;user-select:text}
 .iok{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
 .iok>div{background:var(--card);border-radius:14px;padding:10px 14px;font-size:18px;line-height:1.4}
 .iok b{color:var(--ok);display:block;margin-bottom:4px}
 .iok label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer}
 .iok input{width:22px;height:22px;flex:none;accent-color:var(--ac)}
 .isonuc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
-.ibig{font-size:90px}.isonuc h2{font-size:42px}.istar{font-size:54px;color:var(--ok);letter-spacing:8px}
+.ibig{font-size:90px}.isonuc h2{font-size:42px}.istar{font-size:54px;color:var(--ac);letter-spacing:8px}
 .isonuc p{font-size:22px;color:var(--mut);max-width:760px;line-height:1.4}
 .isonuc .row{margin-top:8px}
 .port .ihub{grid-template-columns:1fr;grid-auto-rows:auto;flex:none}
-.port .iks{padding:14px}.port .iks b{font-size:21px}.port .iks p{font-size:15.5px}
-.port .ihead{flex-wrap:wrap}.port .ipill{font-size:15px;padding:5px 10px}.port .ihead .sm{font-size:15px;padding:7px 14px}
+.port .ik{display:grid;grid-template-columns:44px 1fr auto;gap:2px 14px;padding:16px 18px;align-items:center}
+.port .ik .ii{grid-row:1/3;font-size:32px;margin:0}.port .ik b{font-size:20px}.port .ik p{display:none}
+.port .ik .im{display:contents}.port .ik .im>span:first-child{grid-column:2;grid-row:2;font-size:16px}.port .ik .is{grid-column:3;grid-row:1/3}
+.port .ihead{flex-wrap:wrap}.port .ipill{font-size:17px}.port .ihead .sm{font-size:15px;padding:7px 14px}
 .port .ipg{font-size:15px}
 .port .iq{font-size:21px}.port .iust{font-size:17px}.port .iust h3{font-size:19px}
 .port .iopt,.port .iopt.i2{grid-template-columns:1fr}.port .io{font-size:18px;padding:11px 14px}
 .port .ifb{font-size:17px}
 .port .ivk,.port .iem,.port .isr,.port .iok{grid-template-columns:1fr}
-.port .iem{flex:none;gap:26px}.port .ie{font-size:16.5px;min-height:48px}
+.port .iem{flex:none}.port .ie{font-size:16.5px;min-height:48px}
 .port .ibody{flex:none}.port .ibs{flex:none;gap:8px}
 .port .ibr{font-size:18px;flex-wrap:wrap}.port .ibl{min-width:96px;font-size:17px}
 .port .ich{font-size:17px;padding:8px 14px}
@@ -130,10 +132,10 @@ function ciz(Z,ctx){
 
 /* ---------- İstasyon seçimi ---------- */
 function hub(){
- const b=oku(),L=TUR.filter(t=>K.veri[t.k]&&K.veri[t.k].length),top=L.length*3,got=L.reduce((s,t)=>s+(b[t.k]||0),0),nx=L.find(t=>!(b[t.k]>0));
+ const b=oku(),L=TUR.filter(t=>K.veri[t.k]&&K.veri[t.k].length),top=L.length*3,got=L.reduce((s,t)=>s+(b[t.k]||0),0);
  R.innerHTML=`<div class="ihead"><h2>Pekiştirme istasyonu</h2><span class="ipg">${got} / ${top} yıldız</span></div>
- <div class="ihub">`+L.map((t,i)=>`<button class="iks ${t===nx?"nx":""}" data-k="${t.k}"><span class="ii">${t.ik}</span><b>${t.ad}</b><p>${t.ac}</p><span class="im"><span>${t.say(K.veri[t.k])}</span><span class="is">${stars(b[t.k]||0)}</span></span></button>`).join("")+`</div>`;
-  $$(".iks").forEach(e=>e.onclick=()=>basla(e.dataset.k))}
+ <div class="ihub">`+L.map(t=>`<button class="ik" data-k="${t.k}"><span class="ii">${t.ik}</span><b>${t.ad}</b><p>${t.ac}</p><span class="im"><span>${t.say(K.veri[t.k])}</span><span class="is">${stars(b[t.k]||0)}</span></span></button>`).join("")+`</div>`;
+ $$(".ik").forEach(e=>e.onclick=()=>basla(e.dataset.k))}
 
 function basla(k){const V=K.veri[k];
  if(k==="vaka")secimli(tur(k),V,x=>({ust:`<div class="iust">${tag(x.o)}<h3>📁 ${x.b}</h3>${x.v}</div>`,ipu:x.i,q:x.q,c:x.c,d:x.d,a:x.a,shuf:1}),1);
@@ -146,13 +148,13 @@ function basla(k){const V=K.veri[k];
 
 function cerceve(t,i,n,govde){
  if(R.parentElement)R.parentElement.scrollTop=0;
- R.innerHTML=`<div class="ihead"><button class="go alt sm" id="ib">İstasyonlar</button><span class="ipill">${t.ad}</span><span class="ipg">${Math.min(i+1,n)} / ${n}</span></div><div class="ibar"><i style="width:${i/n*100}%"></i></div><div class="ibody">${govde}</div>`;
+ R.innerHTML=`<div class="ihead"><button class="go alt sm" id="ib">‹ İstasyonlar</button><span class="ipill">${t.ad}</span><span class="ipg">${Math.min(i+1,n)} / ${n}</span></div><div class="ibar"><i style="width:${i/n*100}%"></i></div><div class="ibody">${govde}</div>`;
  $("#ib").onclick=hub}
 
 function bitir(t,d,n){
  const r=n?d/n:0,y=yo(r),b=oku(),on=b[t.k]||0,yeni=y>on;if(yeni){b[t.k]=y;yaz(b)}
  const msg=y==3?"Harika! Konuyu çok iyi anlamışsın.":y==2?"Çok iyi! Küçük bir tekrarla 3 yıldıza çıkabilirsin.":y==1?"İyi başlangıç. Konu özetine bir daha göz atıp tekrar dene.":"Sorun değil! Konu özetini oku ve yeniden dene.";
- R.innerHTML=`<div class="ihead"><button class="go alt sm" id="ib">İstasyonlar</button><span class="ipill">${t.ad}</span></div>
+ R.innerHTML=`<div class="ihead"><button class="go alt sm" id="ib">‹ İstasyonlar</button><span class="ipill">${t.ad}</span></div>
  <div class="isonuc"><div class="ibig">${y==3?"🏆":y==2?"🎉":y==1?"👍":"💪"}</div><h2>${t.ad} bitti!</h2><div class="istar">${stars(y)}</div>
  <p><b>${d} / ${n}</b> ${t.k==="klasik"?"ölçüt cevabında vardı":"ilk denemede doğru"}${yeni?" · 🆕 Yeni yıldız kazandın!":""}</p><p>${msg}</p>
  <div class="row"><button class="go alt" id="it">Tekrar dene</button><button class="go" id="ih">İstasyonlara dön</button></div></div>`;
@@ -163,7 +165,7 @@ function secimli(t,L,kur,coklu){
  let i=0,dg=0;
  const git=()=>{
   const x=L[i],k=kur(x),ord=k.shuf?sh(k.c.map((_,j)=>j)):k.c.map((_,j)=>j);let yan=false;
-  const ipu=k.ipu?`<div class="icl">`+k.ipu.map((c,j)=>`<button class="icb" data-j="${j}">🔎 İpucu ${j+1} · aç</button>`).join("")+`</div>`:"";
+  const ipu=k.ipu?`<div class="icl">`+k.ipu.map((c,j)=>`<button class="icb" data-j="${j}">İpucu ${j+1}: aç</button>`).join("")+`</div>`:"";
   const opts=`<div class="iopt ${k.et?"i2":""}">`+ord.map((j,p)=>`<button class="io" data-j="${j}"><span class="il">${k.et?k.et[p]:"ABCD"[p]}</span><span>${k.c[j]}</span></button>`).join("")+`</div>`;
   const alt=`<div class="ifb" hidden></div><div class="iact"><button class="go" id="isn" hidden>${i==L.length-1?"Sonucu gör":"Sonraki"}</button></div>`;
   cerceve(t,i,L.length,k.ipu?`<div class="ivk"><div>${k.ust}${ipu}</div><div><div class="iq">${k.q}</div>${opts.replace('class="iopt "','class="iopt" style="grid-template-columns:1fr"')}${alt}</div></div>`:`${k.ust}<div class="iq">${k.q}</div>${opts}${alt}`);
@@ -186,7 +188,7 @@ function esles(t,L){
   const x=L[s],n=x.c.length,sag=sh(x.c.map((c,j)=>({j,y:c[1]})));let a=null,b=null,es=0;const hata={};
   cerceve(t,s,L.length,`<div class="iyon">${x.b?`<b>${x.b}</b> · `:""}Soldan bir kavramı, sağdan tanımını seç. Doğruysa ikisi aynı renge boyanır.</div>
    <div class="iem"><div class="ic">`+x.c.map((c,j)=>`<button class="ie" data-s="l" data-j="${j}">${c[0]}</button>`).join("")+`</div><div class="ic">`+sag.map(e=>`<button class="ie" data-s="r" data-j="${e.j}">${e.y}</button>`).join("")+`</div></div>
-   <div class="ifb ok" hidden></div><div class="iact"><button class="go" id="isn" hidden>${s==L.length-1?"Sonucu gör":"Sonraki set ▶"}</button></div>`);
+   <div class="ifb ok" hidden></div><div class="iact"><button class="go" id="isn" hidden>${s==L.length-1?"Sonucu gör":"Sonraki set"}</button></div>`);
   const bul=(y,j)=>$$(`.ie[data-s="${y}"]`).find(e=>+e.dataset.j===j);
   $$(".ie").forEach(e=>e.onclick=()=>{if(e.classList.contains("m"))return;const y=e.dataset.s,j=+e.dataset.j;
    if(y==="l"){if(a!=null)bul("l",a).classList.remove("sel");a=j;e.classList.add("sel")}else{if(b!=null)bul("r",b).classList.remove("sel");b=j;e.classList.add("sel")}
@@ -227,7 +229,7 @@ function sira(t,L){
   cerceve(t,g,L.length,`<div class="iust"><h3>${x.b}</h3>${x.y||"Sıradaki adımı seç."}</div>
    <div class="isr"><div><div class="isl">Senin sıran</div>`+x.s.map((_,j)=>`<div class="isp" data-p="${j}"><span class="n">${j+1}</span><span class="t">…</span></div>`).join("")+`</div>
    <div><div class="isl">Adımlar · sıradaki hangisi?</div>`+kart.map(e=>`<button class="isc" data-j="${e.j}">${e.c}</button>`).join("")+`</div></div>
-   <div class="ifb ok" hidden></div><div class="iact"><button class="go" id="isn" hidden>${g==L.length-1?"Sonucu gör":"Sonraki görev ▶"}</button></div>`);
+   <div class="ifb ok" hidden></div><div class="iact"><button class="go" id="isn" hidden>${g==L.length-1?"Sonucu gör":"Sonraki görev"}</button></div>`);
   $$(".isc").forEach(e=>e.onclick=()=>{if(e.disabled)return;
    if(+e.dataset.j===k){const p=$(`.isp[data-p="${k}"]`);p.classList.add("f");p.querySelector(".t").textContent=e.textContent;e.disabled=true;e.style.display="none";k++;
     if(k===n){dg+=n-Object.keys(bad).length;top+=n;const f=$(".ifb");f.innerHTML="<b>✅ Sıralamayı tamamladın!</b>";f.hidden=false;$("#isn").hidden=false;$("#isn").scrollIntoView&&$("#isn").scrollIntoView({block:"nearest",behavior:"smooth"})}}
@@ -243,7 +245,7 @@ function klasik(t,L){
   cerceve(t,i,L.length,`<div class="ikl">${tag(x.o)}<div class="iq">${x.q}</div>
    <textarea placeholder="Cevabını buraya yazabilirsin (zorunlu değil)…" aria-label="Cevabın"></textarea>
    <button class="go alt" id="ico">Örnek cevabı göster</button>
-   <div class="iok" hidden><div><b>Örnek cevap</b>${x.ornek}</div><div><b>Kontrol listesi</b>Cevabında bunlar var mı?`+x.k.map((c,j)=>`<label><input type="checkbox" data-j="${j}"><span>${c}</span></label>`).join("")+`</div></div>
+   <div class="iok" hidden><div><b>✅ Örnek cevap</b>${x.ornek}</div><div><b>☑️ Kontrol listesi</b>Cevabında bunlar var mı?`+x.k.map((c,j)=>`<label><input type="checkbox" data-j="${j}"><span>${c}</span></label>`).join("")+`</div></div>
    <div class="iact"><button class="go" id="isn" hidden>${i==L.length-1?"Sonucu gör":"Sonraki"}</button></div></div>`);
   const ta=$("textarea");ta.addEventListener("keydown",e=>e.stopPropagation());
   $("#ico").onclick=()=>{$(".iok").hidden=false;$("#ico").hidden=true;$("#isn").hidden=false;$(".iok").scrollIntoView&&$(".iok").scrollIntoView({block:"nearest",behavior:"smooth"})};

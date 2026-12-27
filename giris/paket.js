@@ -18,23 +18,24 @@ const dize=t=>guvenli(JSON.stringify(t));
 
 /* ---------- düğme ve şifre penceresi ---------- */
 const st=document.createElement("style");
-st.textContent=`.pk{margin-left:14px;border:0;background:none;color:inherit;padding:10px 0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-#pkw{position:fixed;inset:0;background:var(--orta);display:grid;place-items:center;z-index:50;padding:16px}
-#pkw .b{background:var(--card);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;width:min(420px,100%);color:var(--tx)}
-#pkw .t{font-size:20px;font-weight:600}#pkw .a{font-size:15px;color:var(--mut);line-height:1.45}
-#pkw input{font:500 24px var(--yz);text-align:center;padding:10px;border-radius:12px;border:1.5px solid var(--cz);background:var(--bg);color:var(--tx);width:100%}
-#pkw .e{color:var(--no);font-weight:600;font-size:15px}
-#pkw .r{display:flex;gap:8px;justify-content:flex-end}
-#pkw button{border:0;border-radius:12px;padding:12px 18px;font:600 16px var(--yz);color:var(--onac);background:var(--ac);cursor:pointer}
-#pkw button.v{background:var(--card2);color:var(--tx)}#pkw button:disabled{opacity:.45}`;
+st.textContent=`.pk{display:inline-block;margin-top:4px;text-decoration:underline;text-underline-offset:3px;border:0;background:none;color:inherit;border-radius:20px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.pk:hover{color:var(--tx)}
+#pkw{position:fixed;inset:0;background:var(--ort);display:grid;place-items:center;z-index:50;padding:16px}
+#pkw .b{background:var(--card);border:0;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;width:min(420px,100%);color:var(--tx)}
+#pkw .t{font-size:20px;font-weight:800}#pkw .a{font-size:14px;color:var(--mut);line-height:1.4}
+#pkw input{font-size:26px;letter-spacing:8px;text-align:center;padding:8px;border-radius:12px;border:0;background:var(--bg);color:var(--tx)}
+#pkw .e{color:var(--no);font-weight:700;font-size:14px}
+#pkw .r{display:flex;gap:10px;justify-content:flex-end}
+#pkw button{border:0;border-radius:12px;padding:10px 18px;font-size:16px;font-weight:800;color:var(--acx);background:var(--ac);cursor:pointer}
+#pkw button.v{background:var(--card2);color:var(--tx)}#pkw button:disabled{opacity:.5}`;
 document.head.appendChild(st);
 window.BTY_PAKET_INDIR=indir;
 const ft=document.querySelector("footer");
-if(ft&&typeof DERSLER!=="undefined"){const b=document.createElement("button");b.className="pk";b.textContent="İnternetsiz kullanmak için indir";b.onclick=ac;ft.appendChild(b)}
+if(ft&&typeof DERSLER!=="undefined"){const b=document.createElement("button");b.className="pk";b.textContent="İnternetsiz açmak için HTML indir";b.onclick=ac;ft.appendChild(document.createElement("br"));ft.appendChild(b)}
 
 function ac(){
  const w=document.createElement("div");w.id="pkw";
- w.innerHTML=`<div class="b"><div class="t">İnternetsiz kullanmak için indir</div><div class="a">Tüm dersler tek bir dosyada iner. İnternet olmadan, dosyaya çift tıklayarak açılır.</div>
+ w.innerHTML=`<div class="b"><div class="t">HTML olarak indir</div><div class="a">Tüm dersler tek bir dosyada iner. İnternet olmadan, dosyaya çift tıklayarak açılır.</div>
  <input type="password" inputmode="numeric" autocomplete="off" aria-label="Şifre" placeholder="Şifre"><div class="e" hidden>Şifre yanlış, tekrar deneyin.</div>
  <div class="r"><button class="v" data-k="0">Vazgeç</button><button data-k="1">İndir</button></div></div>`;
  document.body.appendChild(w);const i=w.querySelector("input"),e=w.querySelector(".e"),ok=w.querySelector('[data-k="1"]');setTimeout(()=>i.focus(),50);
@@ -59,7 +60,7 @@ async function indir(kok){
 <meta name="author" content="Mehmet Karadeniz, 2026-2027"><meta name="copyright" content="Mehmet Karadeniz, 2026-2027">
 <title>BTY Yazılıya Hazırlık (${surum})</title>
 <style>${F["giris/giris.css"]}
-#ders{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:40;background:#0f1226}</style>
+#ders{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:40;background:var(--bg)}</style>
 </head><body style="background:#0f1226;color:#f3f4ff">
 <!-- Çevrimdışı paket: ${new Date().toLocaleString("tr-TR")} · ${surum} · © Mehmet Karadeniz, 2026-2027 -->
 <script>window.BTY_PAKET=1;${guvenli(F["surum.js"])}</script>
