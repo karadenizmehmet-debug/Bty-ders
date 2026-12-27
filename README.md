@@ -70,6 +70,10 @@ Giriş sayfasının en altındaki **HTML indir** düğmesi (PDF ile aynı şifre
 
 Giriş sayfasındaki 🔑 düğmesi ya da ders sayfasındaki PDF bölümünde **Yazılıları aç / kapat** düğmesi (ikisi de şifreli) her yazılıyı öğrencilere açar ya da kapatır. Ayar Firestore'da `ayar/yazililar` belgesinde tutulur (`giris/ayar.js`); kayıt yoksa ya da veritabanı açılmamışsa `surum.js` içindeki `ACIK_YAZILILAR` listesi geçerlidir. Çevrimdışı HTML dosyasında her yazılı açıktır.
 
+## Yazılı kâğıdı
+
+PDF bölümündeki **Yazılı kâğıdı hazırla** düğmesi okul, öğretmen, yıl, tarih, süre ve soru puanlarını alıp seçili sorulardan başlıklı sınav kâğıdı ve cevap anahtarı üretir (`motor/motor.js` → `yaziliForm`, `yaziliBas`). Bilgiler yalnızca kullanılan tarayıcıda saklanır.
+
 ## PDF şifresi
 
 PDF bölümü şifreyle açılır. Şifre kodda açık yazılmaz, yalnızca özeti saklanır (`motor/motor.js` → `PWH`). Bu yalnızca meraklı gözlerden gizler; gerçek bir güvenlik değildir.

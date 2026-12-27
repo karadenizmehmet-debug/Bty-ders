@@ -47,7 +47,7 @@ let mode="home",ui=0,si=0,qi=0,gi=0,st=Q.map(()=>0);
 let z=1,tx=0,ty=0,lk="";
 /* Ekran dikeyse (telefon) 480 px genişlikte dikey düzen, yataysa 1280x720 tahta düzeni */
 let PORT=false;
-function fit(){const sg=$("#stage"),de=document.documentElement,w=de.clientWidth||innerWidth,h=de.clientHeight||innerHeight,p=h>w;
+function fit(){if(/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||""))return;const sg=$("#stage"),de=document.documentElement,w=de.clientWidth||innerWidth,h=de.clientHeight||innerHeight,p=h>w;
  if(p!==PORT){PORT=p;document.body.classList.toggle("port",p);z=1;tx=ty=0;ap()}
  if(p){const k=w/480;sg.style.width="480px";sg.style.height=(h/k)+"px";sg.style.transform=`translate(-50%,-50%) scale(${k})`}
  else{const k=Math.min(w/1280,h/720)*.98;sg.style.width="1280px";sg.style.height="720px";sg.style.transform=`translate(-50%,-50%) scale(${k})`}}
@@ -108,13 +108,13 @@ const n=sel.filter(Boolean).length;
 const lbl=HAS_OC?`Sınav dağılımına göre ${SEN.reduce((a,b)=>a+b,0)} soru<br><small style="font-weight:600;opacity:.85">${SEN.map((k,o)=>OC[o].slice(4)+"→"+k).join(" · ")}</small>`:"Hazır 10 soru (sadece sorular)";
 Z.innerHTML=`<div class="mtop"><h2>📄 PDF İndir</h2><span class="cnt">Soruyu görmek için adına, seçmek için kutucuğa dokun · ${n} seçili</span><button class="tab" id="pa">Tümünü Seç</button><button class="tab" id="pc">Temizle</button></div>
 <div class="pl${Q.length>22?" cok":""}" style="grid-template-rows:repeat(${Math.max(8,Math.ceil(Q.length/2))},1fr)">`+Q.map((x,i)=>`<div class="pi ${sel[i]?"on":""}"><button class="cbt" data-i="${i}" role="checkbox" aria-checked="${sel[i]}" aria-label="${i+1}. soruyu seç"><span class="cb">${sel[i]?"✓":""}</span></button><button class="pg1" data-o="${i}" title="Soruyu göster"><b>${i+1}.</b> <span class="pt">${x.s}</span><span class="lv ${isF(x)?"lf":"l"+x.d}">${isF(x)?"Fikir":LVN[x.d]}</span><span class="goz">👁</span></button></div>`).join("")+`</div>
-<div class="pb">${hasG?`<div class="pg2"><span class="pbl">PDF türü</span><button class="go sm ${pdfGv?"":"alt"}" id="gv1">🖼️ Görselli</button><button class="go sm ${pdfGv?"alt":""}" id="gv0">📄 Görselsiz · 2 sayfa</button></div>`:""}<div class="pg2"><span class="pbl">Seçili sorular</span><button class="go sm" id="p1" ${n?"":"disabled"}>⬇️ Sorular + Cevaplar</button><button class="go alt sm" id="p2" ${n?"":"disabled"}>⬇️ Sadece Sorular</button></div>
+<div class="pb">${hasG?`<div class="pg2"><span class="pbl">PDF türü</span><button class="go sm ${pdfGv?"":"alt"}" id="gv1">🖼️ Görselli</button><button class="go sm ${pdfGv?"alt":""}" id="gv0">📄 Görselsiz · 2 sayfa</button></div>`:""}<div class="pg2"><span class="pbl">Seçili sorular</span><button class="go sm" id="p1" ${n?"":"disabled"}>⬇️ Sorular + Cevaplar</button><button class="go alt sm" id="p2" ${n?"":"disabled"}>⬇️ Sadece Sorular</button><button class="go sm yk" id="p3">📝 Yazılı kâğıdı hazırla</button></div>
 <div class="pg2"><span class="pbl">${lbl}</span><button class="go sm k1" data-l="1">🟢 Basit</button><button class="go sm k2" data-l="2">🟡 Orta</button>${Q.some(x=>x.d==3)?`<button class="go sm k3" data-l="3">🔴 Zor</button>`:""}</div>${PAKETTE?"":`<div class="pg2"><button class="go alt sm" id="ph">💾 HTML indir</button><button class="go alt sm" id="yap">🔑 Yazılıları aç / kapat</button></div>`}</div>`;
 Z.querySelectorAll(".cbt").forEach(b=>b.onclick=()=>{sel[+b.dataset.i]=!sel[+b.dataset.i];pdfv()});
 Z.querySelectorAll(".pg1").forEach(b=>b.onclick=()=>soruAc(+b.dataset.o));
 $("#pa").onclick=()=>{sel=sel.map(()=>true);pdfv()};$("#pc").onclick=()=>{sel=sel.map(()=>false);pdfv()};
 if(hasG){$("#gv1").onclick=()=>{pdfGv=true;pdfv()};$("#gv0").onclick=()=>{pdfGv=false;pdfv()}}
-$("#p1").onclick=()=>askPw(()=>makePdf(true));$("#p2").onclick=()=>askPw(()=>makePdf(false));
+$("#p1").onclick=()=>askPw(()=>makePdf(true));$("#p2").onclick=()=>askPw(()=>makePdf(false));$("#p3").onclick=()=>askPw(yaziliForm);
 Z.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>askPw(()=>{pickLevel(+b.dataset.l);pdfv();makePdf(false,LVN[+b.dataset.l])}));
 if(!PAKETTE){$("#ph").onclick=()=>askPw(htmlIndir);$("#yap").onclick=()=>askPw(yaziliAyar)}
 $("#pv").disabled=false;$("#nx").disabled=true;D.innerHTML="";}
@@ -164,10 +164,29 @@ function askPw(ok){if(unlocked)return ok();const w=$("#pw"),i=$("#pwi"),er=$("#p
 /* PDF: dar kenar boşlukları; 2 sayfayı geçerse yazı ve satırlar küçültülerek yeniden dizilir */
 /* Sığmazsa önce görseller, sonra yazı ve satırlar küçülür */
 const LV=[{fs:12.5,af:12,ln:3,lg:19,qg:12,gh:125},{fs:12,af:11.5,ln:3,lg:18,qg:10,gh:100},{fs:11.5,af:11,ln:2,lg:17,qg:9,gh:88},{fs:11,af:10.5,ln:2,lg:16,qg:8,gh:76},{fs:10.5,af:10,ln:1,lg:15,qg:7,gh:66},{fs:9.5,af:9.5,ln:1,lg:13,qg:5,gh:56}],LV_GS=[{fs:9,af:9,ln:1,lg:11,qg:4,gh:0},{fs:8.5,af:8.5,ln:1,lg:9,qg:3,gh:0}];
-function buildDoc(list,withA,L,pc){const PW=539,body=[];
+/* Y: yazılı kâğıdı bilgileri (yaziliForm); yoksa düz soru listesi */
+const buyuk=t=>String(t||"").trim().toLocaleUpperCase("tr-TR");
+function yaziliBas(Y,withA,PW,n){
+ const o=[],sat=(t,b,m)=>o.push({text:t,fontSize:b,bold:true,alignment:"center",margin:[0,0,0,m||1]});
+ if(Y.yil.trim())sat(buyuk(Y.yil)+" EĞİTİM ÖĞRETİM YILI",10.5);
+ if(Y.okul.trim())sat(buyuk(Y.okul),11.5);
+ sat([buyuk(Y.ders)+" DERSİ",buyuk(Y.sinif),buyuk(Y.sinav)+(withA?" CEVAP ANAHTARI":"")].filter(Boolean).join(" "),10.5,5);
+ const cz={hLineWidth:()=>.8,vLineWidth:()=>.8,hLineColor:()=>"#555",vLineColor:()=>"#555",paddingTop:()=>4,paddingBottom:()=>4},h=(e,d)=>({text:[{text:e+": ",bold:true},d||""],fontSize:10});
+ if(!withA)o.push({table:{widths:["*",105,Y.sure.trim()?70:0,95,80].filter(Boolean),body:[[h("Adı Soyadı"),h("Sınıf / No"),Y.sure.trim()?h("Süre",Y.sure.trim()):null,h("Tarih",Y.tarih.trim()),h("Puan")].filter(Boolean)]},layout:cz,margin:[0,0,0,5]});
+ if(!withA&&Y.cizelge&&Y.puanVar){const c=(t,b)=>({text:String(t),fontSize:8.5,bold:!!b,alignment:"center"});
+  o.push({table:{widths:[62].concat(Array(n).fill("*")),body:[[c("Soru",1)].concat(Y.puan.map((_,i)=>c(i+1,1))),[c("Puan değeri",1)].concat(Y.puan.map(p=>c(p))),[c("Aldığı puan",1)].concat(Y.puan.map(()=>c(" ")))]},
+   layout:Object.assign({},cz,{paddingTop:()=>2,paddingBottom:()=>2,paddingLeft:()=>2,paddingRight:()=>2}),margin:[0,0,0,5]})}
+ o.push({canvas:[{type:"line",x1:0,y1:0,x2:PW,y2:0,lineWidth:.8,lineColor:"#555"}],margin:[0,2,0,8]});
+ return o}
+function yaziliSon(Y){
+ const og=Y.ogretmen.split(/[,;\n]/).map(t=>t.trim()).filter(Boolean),o=[];
+ if(Y.not.trim())o.push({text:Y.not.trim(),fontSize:10.5,bold:true,alignment:"center",margin:[0,12,0,0]});
+ if(og.length)o.push({columns:(og.length<3?[{width:"*",text:""}]:[]).concat(og.map(t=>({width:og.length<3?170:"*",stack:[{text:t,bold:true},{text:Y.unvan.trim()||" "}],alignment:"center",fontSize:10}))),margin:[0,10,0,0]});
+ return o.length?[{stack:o,unbreakable:true}]:[]}
+function buildDoc(list,withA,L,pc,Y){const PW=539,body=[];
  /* Her soru, cevabı (ya da cevap satırları) ile tek blok: sayfa sonunda bölünmez, gerekirse bütün olarak sonraki sayfaya geçer */
  list.forEach((x,i)=>{const blk=[];
-  const qt={text:[{text:(i+1)+". ",bold:true,color:"#c2185b"},plain(x.q)],fontSize:L.fs,bold:true,margin:[0,0,0,4],lineHeight:1.2};
+  const qt={text:[{text:(i+1)+". ",bold:true,color:Y?"#000":"#c2185b"},plain(x.q)].concat(Y&&Y.puanVar?[{text:"  ("+Y.puan[i]+" puan)",bold:true,color:"#444"}]:[]),fontSize:L.fs,bold:true,margin:[0,0,0,4],lineHeight:1.2};
   if(x.g&&window.GORSEL&&pdfGv){const sv=GORSEL(x.g),m=sv.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/),r=m?m[1]/m[2]:1;
    /* Geniş görsel sorunun altına, dar görsel sorunun sağına */
    if(r>1.8)blk.push(qt,{svg:sv,fit:[Math.min(PW-24,L.gh*0.8*r),L.gh*0.8],alignment:"center",margin:[12,0,0,6]});
@@ -178,11 +197,49 @@ function buildDoc(list,withA,L,pc){const PW=539,body=[];
   body.push({stack:blk,unbreakable:true,margin:[0,i?L.qg:0,0,0]});
  });
  return{pageSize:"A4",pageMargins:[28,28,28,32],info:{title:B.ders+" "+B.sinav+" "+(withA?"Soru ve Cevaplar":"Sorular"),author:"Mehmet Karadeniz, 2026-2027"},
-  content:[{columns:[{stack:[{text:B.pdfBaslik,fontSize:15,bold:true,color:"#3b2b8f"}]},
+  content:Y?[...yaziliBas(Y,withA,PW,list.length),...body,...(withA?[]:yaziliSon(Y))]:[{columns:[{stack:[{text:B.pdfBaslik,fontSize:15,bold:true,color:"#3b2b8f"}]},
     withA?{text:""}:{text:"Ad Soyad: ..........................   Sınıf/No: ........",fontSize:10,alignment:"right",margin:[0,4,0,0]}],columnGap:8},
    {canvas:[{type:"line",x1:0,y1:0,x2:PW,y2:0,lineWidth:1.2,lineColor:"#3b2b8f"}],margin:[0,5,0,10]},...body],
   footer:(c,t)=>{pc.n=t;return{columns:[{text:""},{text:c+" / "+t,alignment:"right",fontSize:7.5,color:"#888"}],margin:[28,12,28,0]}},
   defaultStyle:{font:"Roboto"}}}
+/* ---------- YAZILI KÂĞIDI FORMU ----------
+   Bilgiler yalnızca bu tarayıcıda saklanır ("bty-yazili"); siteye ya da başka bir yere gönderilmez. */
+const YK_ILK={okul:"",ogretmen:"",unvan:"Bilişim Teknolojileri Öğretmeni",yil:"2026-2027",tarih:"",sure:"40 dk",not:"Başarılar dilerim.",cizelge:true,puanVar:true};
+function yaziliForm(){
+ if(document.getElementById("ykf"))return;
+ let K={};try{K=JSON.parse(localStorage.getItem("bty-yazili"))||{}}catch(e){}
+ const V=Object.assign({},YK_ILK,K,{ders:(B.baslik||"").replace(/^Yapay Zekâ$/,"Yapay Zekâ Uygulamaları"),sinif:((B.ders||"").match(/\d+\. Sınıf/)||[""])[0],sinav:(B.sinav||"")+" Sınavı"});
+ const e=t=>String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+ const al=(k,ad,g,ip)=>`<label class="${g||""}"><span>${ad}</span><input data-k="${k}" value="${e(V[k])}" placeholder="${e(ip||"")}" autocomplete="off"></label>`;
+ const m=document.createElement("div");m.id="ykf";
+ m.innerHTML=`<div class="yk" role="dialog" aria-label="Yazılı kâğıdı hazırla"><div class="kb"><h3>📝 Yazılı kâğıdı hazırla</h3><button class="kx" aria-label="Kapat">✕</button></div>
+<div class="kg">${al("okul","Okul adı","g2","Okulunun tam adı")}${al("ogretmen","Öğretmen adı (birden çoksa virgülle ayır)","g2","Ad Soyad")}${al("unvan","Öğretmen unvanı","g2")}${al("yil","Eğitim öğretim yılı")}${al("tarih","Sınav tarihi","","07.01.2027")}${al("ders","Ders","g2")}${al("sinif","Sınıf")}${al("sure","Süre")}${al("sinav","Sınav adı","g2")}${al("not","Sayfa sonu yazısı","g2")}</div>
+<div class="ks"><b class="kn"></b>${HAS_OC?`<span>Dağılıma göre seç:</span><button data-l="1">🟢 Basit</button><button data-l="2">🟡 Orta</button>${Q.some(x=>x.d==3)?'<button data-l="3">🔴 Zor</button>':""}`:""}</div>
+<div class="ks"><label class="kc"><input type="checkbox" data-c="puanVar" ${V.puanVar?"checked":""}> Soru puanlarını yaz</label><label class="kc"><input type="checkbox" data-c="cizelge" ${V.cizelge?"checked":""}> Puan çizelgesi ekle</label>${hasG?`<label class="kc"><input type="checkbox" data-c="gorsel" ${pdfGv?"checked":""}> Görselli</label>`:""}</div>
+<div class="kp"></div><p class="kt" role="status"></p>
+<div class="ka"><button class="k1">⬇️ Yazılı kâğıdı</button><button class="k2">⬇️ Cevap anahtarı</button></div>
+<p class="ki">Bilgiler yalnızca bu cihazda saklanır. Soruları değiştirmek için pencereyi kapatıp listeden seç.</p></div>`;
+ document.body.appendChild(m);
+ const q=s=>m.querySelector(s),kapat=()=>{removeEventListener("keydown",tus,true);yaz();if(document.activeElement)document.activeElement.blur();m.remove();fit();if(mode=="pdf")pdfv()};
+ const tus=ev=>{if(ev.key=="Escape")kapat();ev.stopPropagation()};addEventListener("keydown",tus,true);
+ q(".kx").onclick=kapat;
+ let P=[];
+ /* 100 puan sorulara eşit bölünür; artan puanlar ilk sorulara birer birer eklenir */
+ const bol=()=>{const n=sel.filter(Boolean).length,t=n?Math.floor(100/n):0;P=Array.from({length:n},(_,i)=>t+(i<100-t*n?1:0));ciz()};
+ const durum=()=>{const n=P.length,t=P.reduce((a,b)=>a+b,0);q(".kn").textContent=n+" soru seçili";const d=q(".kt");
+  d.textContent=!n?"Önce soru seç.":V.puanVar&&t!==100?"⚠️ Puanların toplamı "+t+". 100 olmalı.":V.puanVar?"✅ Toplam 100 puan":"";
+  q(".k1").disabled=q(".k2").disabled=!n};
+ const ciz=()=>{const L=Q.map((x,i)=>i).filter(i=>sel[i]);q(".kp").hidden=!V.puanVar;
+  q(".kp").innerHTML=L.map((i,k)=>`<label><span>${k+1}. ${e(Q[i].s)}</span><input type="number" inputmode="numeric" min="0" max="100" data-p="${k}" value="${P[k]}" aria-label="${k+1}. sorunun puanı"></label>`).join("");
+  m.querySelectorAll("[data-p]").forEach(x=>x.oninput=()=>{P[+x.dataset.p]=Math.max(0,parseInt(x.value,10)||0);durum()});durum()};
+ const yaz=()=>{const o={};Object.keys(YK_ILK).forEach(k=>o[k]=V[k]);try{localStorage.setItem("bty-yazili",JSON.stringify(o))}catch(x){}};
+ m.querySelectorAll("[data-k]").forEach(x=>x.oninput=()=>{V[x.dataset.k]=x.value});
+ m.querySelectorAll("[data-c]").forEach(x=>x.onchange=()=>{if(x.dataset.c=="gorsel")pdfGv=x.checked;else V[x.dataset.c]=x.checked;ciz()});
+ m.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>{pickLevel(+x.dataset.l);bol()});
+ const ind=async a=>{yaz();const d=q(".kt");q(".k1").disabled=q(".k2").disabled=true;d.textContent="PDF hazırlanıyor…";
+  await makePdf(a,null,Object.assign({},V,{puan:P.slice()}));durum();d.textContent=$("#toast").textContent};
+ q(".k1").onclick=()=>ind(false);q(".k2").onclick=()=>ind(true);
+ bol()}
 /* Çevrimdışı paket: sitedeki tüm dersleri tek .html dosyasında indirir (giris/paket.js).
    İndirilen dosyanın içinde bu düğme gösterilmez; orada internet yoktur. */
 const PAKETTE=(()=>{try{return !!(window.BTY_PAKET||parent.BTY_PAKET)}catch(e){return false}})();
@@ -202,13 +259,13 @@ try{
  toast("HTML indirildi ✅ İnternetsiz açmak için dosyaya çift tıklayın.");
 }catch(e){toast("HTML hazırlanamadı. İnternet bağlantısını kontrol edip tekrar deneyin.")}
 finally{busy=false}}
-async function makePdf(withA,lvl){
+async function makePdf(withA,lvl,Y){
 if(busy)return;busy=true;toast("PDF hazırlanıyor…");
 try{
  if(!window.pdfMake||!pdfMake.vfs){const LB=document.querySelector('script[src*="motor/motor.js"]').src.replace(/motor\.js.*$/,"lib/");await loadJs(LB+"pdfmake.min.js");await loadJs(LB+"vfs_fonts.js")}
  const list=Q.filter((_,i)=>sel[i]);let blob,pc={n:0};
- for(const L of pdfGv?LV:LV.concat(LV_GS)){pc={n:0};blob=await new Promise(r=>pdfMake.createPdf(buildDoc(list,withA,L,pc)).getBlob(r));if(pc.n<=2)break}
- await saveFile(B.dosya+(withA?"_Soru_Cevap":"_Sorular"+(lvl?"_"+lvl:""))+(hasG&&!pdfGv?"_Gorselsiz":"")+".pdf",blob);
+ for(const L of pdfGv?LV:LV.concat(LV_GS)){pc={n:0};blob=await new Promise(r=>pdfMake.createPdf(buildDoc(list,withA,L,pc,Y)).getBlob(r));if(pc.n<=2)break}
+ await saveFile(B.dosya+(Y?(withA?"_Cevap_Anahtari":"_Yazili_Kagidi"):withA?"_Soru_Cevap":"_Sorular"+(lvl?"_"+lvl:""))+(hasG&&!pdfGv?"_Gorselsiz":"")+".pdf",blob);
  toast(pc.n>2?"PDF indirildi (çok soru seçildiği için "+pc.n+" sayfa).":lvl&&HAS_OC?"PDF indirildi ✅ Dağılım: "+SEN.map((n,o)=>OC[o].slice(4)+"→"+n).join(" · "):"PDF indirildi ✅");
 }catch(e){toast(e&&e.code=="declined"?"İndirme iptal edildi.":e&&e.code=="rate_limited"?"Biraz bekleyip tekrar deneyin.":"PDF oluşturulamadı. İnternet bağlantısını kontrol edip tekrar deneyin.")}
 finally{busy=false}}
@@ -247,7 +304,7 @@ $("#tl").onclick=()=>{mode=B.sunu?"sunu":"learn";draw()};$("#tg").onclick=()=>{m
 $("#pv").onclick=()=>{if(mode=="sunu"){if(ui>0)ui--;else mode="home"}else if(mode=="learn"){if(si>0)si--;else if(B.sunu){mode="sunu";ui=1e9}else mode="home"}else if(mode=="gloss"){if(gi>0)gi--;else{mode="learn";si=S.length-1}}else if(mode=="quiz"){if(qi>0)qi--;else mode="menu"}else if(mode=="menu"){mode="gloss";gi=WN-1}else if(mode=="pdf")mode="menu";draw()};
 $("#nx").onclick=()=>{if(mode=="home"){mode=B.sunu?"sunu":"learn";ui=si=0}else if(mode=="sunu"){if($("#nx").textContent.indexOf("Kısa")==0){mode="learn";si=0}else ui++}else if(mode=="learn"){if(si<S.length-1)si++;else{mode="gloss";gi=0}}else if(mode=="gloss"){if(gi<WN-1)gi++;else mode="menu"}else if(mode=="menu"){mode="quiz";qi=0}else if(mode=="quiz"){
  if(st[qi]<2){st[qi]++}else if(qi<Q.length-1)qi++;else mode="menu"}else return;draw()};
-addEventListener("keydown",e=>{if(!$("#pw").hidden)return;
+addEventListener("keydown",e=>{if(!$("#pw").hidden||document.getElementById("ykf"))return;
  if(!$("#so").hidden){if(e.key=="Escape")soruKapat();else if(e.key=="ArrowRight")$("#sos1").click();else if(e.key=="ArrowLeft")$("#sog1").click();return}
  if(e.key=="ArrowRight"||e.key==" "||e.key=="PageDown"){e.preventDefault();$("#nx").click()}else if(e.key=="ArrowLeft"||e.key=="PageUp"){e.preventDefault();$("#pv").click()}});
 
