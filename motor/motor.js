@@ -22,7 +22,7 @@ const SVG=(p,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const SNF=((B.ders||"").match(/\d+/)||[""])[0];document.body.classList.add("s"+SNF);
 document.body.insertAdjacentHTML("afterbegin",`<div id="stage">
 <div id="top"><button class="ib" id="hm" title="Geri dön" aria-label="Geri dön">${SVG('<path d="m15 5-7 7 7 7"/>',2.4)}</button><h1>${SNF?SNF+". Sınıf":B.ders}<span>${B.sinav}</span>${typeof SURUM!=="undefined"?`<small>${SURUM}</small>`:""}</h1>
-<div class="sek"><button id="tl">Konu</button><button id="ti">İstasyon</button><button id="tq">Sorular</button><button id="tg">Sözlük</button></div>
+<div class="sek"><button id="tl">Konu</button>${B.sunu?`<button id="to">Özet</button>`:""}<button id="ti">İstasyon</button><button id="tq">Sorular</button><button id="tg">Sözlük</button></div>
 <button class="ib" id="tp" title="PDF (öğretmen)">PDF</button><button class="ib" id="zm" title="Uzaklaştır" aria-label="Uzaklaştır">${SVG('<path d="M5 12h14"/>')}</button><button class="ib" id="zl" title="Yakınlaştırmayı sıfırla">100%</button><button class="ib" id="zp" title="Yakınlaştır" aria-label="Yakınlaştır">${SVG('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.8v5.4M7.8 10.5h5.4"/>')}</button><button class="ib" id="fs" title="Tam ekran" aria-label="Tam ekran">${SVG('<path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/>')}</button></div>
 <div id="main"><div id="zin"></div></div>
 <div id="nav"><button id="pv">Geri</button><div id="ilr"><div id="dots"></div><span id="say"></span></div><button id="nx">İleri</button></div>
@@ -65,11 +65,10 @@ function home(){
 
 function learn(){
 const [h,intro,cs,o,lb]=S[si];const n=cs.length,c=n<=4?n:3,L=lb||B.karsilastirma||["",""],oc=ocTag(o);
-Z.innerHTML=`<h2>${h}${oc?`<span class="oc">${oc}</span>`:""}${B.sunu?`<button class="tab don" id="sdon">Resimli anlatım</button>`:""}</h2><p class="intro">${intro}</p><div class="grid" style="--c:${c}">`+cs.map(k=>k[2]===null?
+Z.innerHTML=`<h2>${h}${oc?`<span class="oc">${oc}</span>`:""}</h2><p class="intro">${intro}</p><div class="grid" style="--c:${c}">`+cs.map(k=>k[2]===null?
 `<div class="card"><div class="em">${k[0]}</div><b>${k[1]}</b><div class="cmp"><div class="n"><small>${L[0]}</small>${k[4]}</div><div class="y"><small>${L[1]}</small>${k[5]}</div></div></div>`:
 `<div class="card"><div class="em">${k[0]}</div><b>${k[1]}</b><p>${k[2]}</p><div class="ex">${k[3]}</div></div>`).join("")+`</div>`;
 sigdir(Z.querySelectorAll(".card"));
-if(B.sunu)$("#sdon").onclick=()=>{mode="sunu";draw()};
 $("#pv").disabled=false;$("#nx").disabled=false;$("#nx").textContent=si==S.length-1?"Sözlüğe geç":"İleri";
 dots(S.length,si,i=>i<si?"g":"",i=>{si=i;draw()});}
 /* Taşan kartlarda yazıları kart içine sığana kadar biraz küçült (içerik değişmez) */
@@ -314,9 +313,9 @@ function istv(){
 let sunuY=false;
 function sunuv(){
  if(window.SUNU&&typeof SUNU_VERI!=="undefined"){const n=SUNU.sayi(SUNU_VERI);ui=Math.max(0,Math.min(n-1,ui));
-  SUNU.ciz(Z,{veri:SUNU_VERI,i:ui,oc:OC,ocn:OCN,git:i=>{ui=i;draw()},kisa:()=>{mode="learn";si=0;draw()}});
+  SUNU.ciz(Z,{veri:SUNU_VERI,i:ui,oc:OC,ocn:OCN,git:i=>{ui=i;draw()}});
   if(!PORT){const kt=$(".sny");if(kt)for(let k=0;k<8&&kt.scrollHeight>kt.clientHeight+1;k++)kt.querySelectorAll(".snt,.snb").forEach(e=>{e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*.95)+"px"})}
-  $("#pv").disabled=false;$("#nx").disabled=false;$("#nx").textContent=ui==n-1?"Kısa özet":"İleri";
+  $("#pv").disabled=false;$("#nx").disabled=false;$("#nx").textContent=ui==n-1?"İstasyona geç":"İleri";
   dots(n,ui,i=>(SUNU.ilkMi(SUNU_VERI,i)?"k":"")+(i<ui?" g":""),i=>{ui=i;draw()});return}
  Z.innerHTML='<div class="hero"><h2>Konu anlatımı hazırlanıyor…</h2></div>';
  if(sunuY)return;sunuY=true;
@@ -325,15 +324,15 @@ function sunuv(){
  const son=()=>{sunuY=false;if(mode!="sunu")return;if(!window.SUNU||typeof SUNU_VERI==="undefined"){toast("Konu anlatımı açılamadı, kısa özet gösteriliyor.");mode="learn"}lk="";draw()};
  yukle(ms?ms.src.replace(/motor\.js.*$/,"sunu.js")+q:"",()=>yukle(new URL("sunu.js"+q,location.href).href,son))}
 function draw(){const key=mode+ui+"."+si+qi+gi;if(key!=lk){lk=key;z=1;tx=ty=0;ap();$("#main").scrollTop=0}
-const SK={sunu:"tl",learn:"tl",ist:"ti",menu:"tq",quiz:"tq",gloss:"tg",pdf:"tp"};["tl","ti","tq","tg","tp"].forEach(id=>{const on=SK[mode]==id,b=$("#"+id);b.classList.toggle("on",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
+const SK={sunu:"tl",learn:B.sunu?"to":"tl",ist:"ti",menu:"tq",quiz:"tq",gloss:"tg",pdf:"tp"};["tl","to","ti","tq","tg","tp"].forEach(id=>{const on=SK[mode]==id,b=$("#"+id);if(!b)return;b.classList.toggle("on",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
 document.body.classList.toggle("ist",mode=="ist");document.body.classList.toggle("bekle",mode=="quiz"&&st[qi]<2);document.body.classList.toggle("sade",["home","menu","ist","pdf"].indexOf(mode)>=0);
 $("#nx").textContent="İleri";({home,sunu:sunuv,learn,gloss,menu,quiz,ist:istv,pdf:pdfv})[mode]()}
 
 /* Geri: sorudan listeye, bölümden ana ekrana, ana ekrandan ders seçimine */
 $("#hm").onclick=()=>{if(mode!="home"){mode=mode=="quiz"?"menu":"home";draw();return}try{if(window.parent!==window&&parent.BTY_EV)return parent.BTY_EV()}catch(e){}const m=location.pathname.match(/dersler\/([^/]+)\//);location.href=KOK+"index.html"+(m?"#"+m[1]:"")};
-$("#tl").onclick=()=>{mode=B.sunu?"sunu":"learn";draw()};$("#tg").onclick=()=>{mode="gloss";draw()};$("#tq").onclick=()=>{mode="menu";draw()};$("#ti").onclick=()=>{mode="ist";draw()};$("#tp").onclick=()=>askPw(()=>{mode="pdf";draw()});
-$("#pv").onclick=()=>{if(mode=="sunu"){if(ui>0)ui--;else mode="home"}else if(mode=="learn"){if(si>0)si--;else if(B.sunu){mode="sunu";ui=1e9}else mode="home"}else if(mode=="gloss"){if(gi>0)gi--;else{mode="learn";si=S.length-1}}else if(mode=="quiz"){if(qi>0)qi--;else mode="menu"}else if(mode=="menu"){mode="gloss";gi=WN-1}else if(mode=="pdf")mode="menu";draw()};
-$("#nx").onclick=()=>{if(mode=="home"){mode=B.sunu?"sunu":"learn";ui=si=0}else if(mode=="sunu"){if($("#nx").textContent.indexOf("Kısa")==0){mode="learn";si=0}else ui++}else if(mode=="learn"){if(si<S.length-1)si++;else{mode="gloss";gi=0}}else if(mode=="gloss"){if(gi<WN-1)gi++;else mode="menu"}else if(mode=="menu"){mode="quiz";qi=0}else if(mode=="quiz"){if(qi<Q.length-1)qi++;else mode="menu"}else return;draw()};
+$("#tl").onclick=()=>{mode=B.sunu?"sunu":"learn";draw()};if(B.sunu)$("#to").onclick=()=>{mode="learn";draw()};$("#tg").onclick=()=>{mode="gloss";draw()};$("#tq").onclick=()=>{mode="menu";draw()};$("#ti").onclick=()=>{mode="ist";draw()};$("#tp").onclick=()=>askPw(()=>{mode="pdf";draw()});
+$("#pv").onclick=()=>{if(mode=="sunu"){if(ui>0)ui--;else mode="home"}else if(mode=="learn"){if(si>0)si--;else mode="home"}else if(mode=="gloss"){if(gi>0)gi--;else{mode="learn";si=S.length-1}}else if(mode=="quiz"){if(qi>0)qi--;else mode="menu"}else if(mode=="menu"){mode="gloss";gi=WN-1}else if(mode=="pdf")mode="menu";draw()};
+$("#nx").onclick=()=>{if(mode=="home"){mode=B.sunu?"sunu":"learn";ui=si=0}else if(mode=="sunu"){if($("#nx").textContent.indexOf("İstasyon")==0)mode="ist";else ui++}else if(mode=="learn"){if(si<S.length-1)si++;else{mode="gloss";gi=0}}else if(mode=="gloss"){if(gi<WN-1)gi++;else mode="menu"}else if(mode=="menu"){mode="quiz";qi=0}else if(mode=="quiz"){if(qi<Q.length-1)qi++;else mode="menu"}else return;draw()};
 addEventListener("keydown",e=>{if(!$("#pw").hidden||document.getElementById("ykf"))return;
  if(!$("#so").hidden){if(e.key=="Escape")soruKapat();else if(e.key=="ArrowRight")$("#sos1").click();else if(e.key=="ArrowLeft")$("#sog1").click();return}
  if(e.key=="ArrowRight"||e.key==" "||e.key=="PageDown"){e.preventDefault();/* Kumanda ve klavye: önce ipucu, sonra cevap, sonra sonraki soru */if(mode=="quiz"&&st[qi]<2){st[qi]++;quiz()}else $("#nx").click()}else if(e.key=="ArrowLeft"||e.key=="PageUp"){e.preventDefault();$("#pv").click()}});

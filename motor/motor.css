@@ -74,7 +74,6 @@ h2{font-family:var(--bas);font-weight:800;font-size:36px;line-height:1.1;margin-
 .evl{display:flex;gap:28px;padding:4px 26px}.evl .lnk{font-size:18px}
 
 /* ---- Kısa özet ---- */
-.don{float:right}
 .intro{font-size:19px;color:var(--mut);margin-bottom:12px;line-height:1.35}
 .oc{font:600 15px var(--yz);color:var(--mut);margin-left:12px;vertical-align:4px}
 .grid{flex:1;display:grid;grid-template-columns:repeat(var(--c),1fr);gap:12px;min-height:0}
@@ -183,7 +182,7 @@ body.port,html:has(body.port){touch-action:pan-y}
 .port #main{overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .port #zin{height:auto;min-height:100%;transform:none!important}
 .port h2{font-size:29px}.port .intro{font-size:17px}.port .oc{display:block;margin:4px 0 0}
-.port .don{float:none;display:block;margin:10px 0 4px}
+
 .port .ev{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:0}
 .port .evn{height:172px;padding:22px 24px;border-radius:24px}.port .evn h2{font-size:36px;max-width:260px}.port .evn p{font-size:17px;margin-top:6px;max-width:290px}.port .evn b{font-size:250px;bottom:-72px;right:0}
 .port .yol{gap:10px}.port .ad{padding:16px 18px;gap:16px;min-height:92px;border-radius:18px}.port .ad i{font-size:34px;width:26px}.port .ad b{font-size:21px}.port .ad small{font-size:16.5px}.port .ad em{font-size:15px}

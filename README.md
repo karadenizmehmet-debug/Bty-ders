@@ -38,7 +38,7 @@ Yazılı klasör adları: `1-donem-1-yazili`, `1-donem-2-yazili`, `2-donem-1-yaz
 
 ## Resimli konu anlatımı
 
-`veri.js` içinde `BILGI.sunu:true` olan yazılılarda "Konu" sekmesi resimli slaytları açar; `S` dizisindeki kartlar "Kısa özet" olur. Slaytlar aynı klasördeki `sunu.js` dosyasındadır (`SUNU_VERI`; alanlar `motor/sunu.js` başında yazılıdır). `sunu` alanı yoksa yalnızca konu özeti gösterilir.
+`veri.js` içinde `BILGI.sunu:true` olan yazılılarda "Konu" sekmesi resimli slaytları açar; `S` dizisindeki kartlar ayrı "Özet" sekmesinde durur. Slaytlar aynı klasördeki `sunu.js` dosyasındadır (`SUNU_VERI`; alanlar `motor/sunu.js` başında yazılıdır). `sunu` alanı yoksa yalnızca konu özeti gösterilir.
 
 ## Pekiştirme İstasyonu
 
