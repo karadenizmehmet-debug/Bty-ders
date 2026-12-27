@@ -72,7 +72,9 @@ Giriş sayfasındaki 🔑 düğmesi ya da ders sayfasındaki PDF bölümünde **
 
 ## Yazılı kâğıdı
 
-PDF bölümündeki **Yazılı kâğıdı hazırla** düğmesi okul, öğretmen, yıl, tarih, süre ve soru puanlarını alıp seçili sorulardan başlıklı sınav kâğıdı ve cevap anahtarı üretir (`motor/motor.js` → `yaziliForm`, `yaziliBas`). Bilgiler yalnızca kullanılan tarayıcıda saklanır.
+PDF bölümündeki **Yazılı kâğıdı hazırla** düğmesi okul, öğretmen, yıl, süre ve soru puanlarını alıp seçili sorulardan başlıklı sınav kâğıdı ve cevap anahtarı üretir (`motor/motor.js` → `yaziliForm`, `yaziliBas`). Bilgiler yalnızca kullanılan tarayıcıda saklanır.
+
+Diğer PDF'lerin başlığında okul adı ile "5. Sınıf Yazılıya Hazırlık Kâğıdı" yazar (`hazirlikBas`). Okul adı PDF bölümündeki kutudan girilir. Tüm sorular seçilse de PDF 2 sayfaya sığana kadar görseller ve yazı küçülür (`LV`).
 
 ## PDF şifresi
 
