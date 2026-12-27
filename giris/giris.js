@@ -1,28 +1,29 @@
 /* Giriş sayfası · ders ve yazılı seçimi. © Mehmet Karadeniz, 2026-2027 */
-document.body.insertAdjacentHTML("afterbegin",`<header><h1>BTY Yazılıya Hazırlık</h1><span class="ver" id="ver"></span><button class="btn" id="geri" hidden aria-label="Dersler"><i aria-hidden="true">◀</i><span>Dersler</span></button><button class="btn" id="ogr" title="Öğretmen paneli" aria-label="Öğretmen paneli">🔑</button><button class="btn" id="paylas"></button><button class="btn" id="tema"></button><button class="btn" id="fs" title="Tam ekran" aria-label="Tam ekran">⛶</button></header>
+/* Çizgi simgeler: eski bilgisayarlarda emoji renksiz göründüğü için simge kullanılır */
+const GIK={anahtar:"M12.500 11.500L20 4M16.500 7.500l2.500 2.500M13 15.500a4.500 4.500 0 1 1-9 0 4.500 4.500 0 0 1 9 0z",paylas:"M12 15V3.500M8 7l4-3.500L16 7M7.500 11H5v9.500h14V11h-2.500",gunes:"M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400",ay:"M20.500 13.500A8.500 8.500 0 1 1 10.500 3.500a7 7 0 0 0 10 10z",ekran:"M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5",ileri:"M9 5l7 7-7 7",kilit:"M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3",tamam:"M5 12.500l4.500 4.500L19 7.500"};
+const gik=k=>`<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="${GIK[k]}"/></svg>`;
+window.gikAl=gik;
+document.body.insertAdjacentHTML("afterbegin",`<header><h1>BTY Yazılıya Hazırlık</h1><span class="ver" id="ver"></span><button class="btn" id="ogr" title="Öğretmen paneli" aria-label="Öğretmen paneli">${gik("anahtar")}</button><button class="btn" id="paylas"></button><button class="btn" id="tema"></button><button class="btn" id="fs" title="Tam ekran" aria-label="Tam ekran">${gik("ekran")}</button></header>
 <main id="ana"></main>
 <footer>© Mehmet Karadeniz, 2026-2027</footer>`);
 (function(){
 try{btyTemaDugme(document.getElementById("tema"));btyPaylasDugme(document.getElementById("paylas"))}catch(e){}
 try{document.getElementById("ver").textContent=SURUM}catch(e){}
-const ana=document.getElementById("ana"),geri=document.getElementById("geri");
+const ana=document.getElementById("ana");
 let M=window.BTY_AYAR?BTY_AYAR.oku():null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-function dersler(){
- geri.hidden=true;document.title="BTY Yazılıya Hazırlık";
- ana.innerHTML=`<h2>Hangi ders?</h2><p class="sub">Dersini seç, sonra hazırlanacağın yazılıyı seç.</p><div class="grid">`+
- DERSLER.map(d=>`<a class="card" href="#${esc(d.id)}"><div class="em">${d.emoji}</div><b>${esc(d.ad)}</b><span>${esc(d.alt)}</span><div class="st">Konu özeti, örnek sorular</div></a>`).join("")+`</div>`}
-function yazililar(d){
- geri.hidden=false;document.title=d.ad+" · "+d.alt;
- const AY=window.BTY_AYAR,og=AY&&AY.ogretmen();
- ana.innerHTML=`<h2>${d.emoji} ${esc(d.ad)} · ${esc(d.alt)}</h2><p class="sub">Hangi yazılıya hazırlanıyorsun?</p><div class="grid yz">`+
- YAZILILAR.map(y=>{const ac=!AY||AY.acik(M,d.id,y.id);return !d.hazir[y.id]
-  ?`<div class="card off" aria-disabled="true"><div class="em">⏳</div><b>${esc(y.ad)}</b><span>Henüz hazır değil</span><div class="st">Yakında</div></div>`
-  :ac||og?`<a class="card" href="dersler/${esc(d.id)}/${esc(y.id)}/"><div class="em">${ac?"📝":"🔒"}</div><b>${esc(y.ad)}</b><span>${ac?"Konu özeti, sözlük ve sorular":"Öğrencilere kapalı · öğretmen görünümü"}</span><div class="st">▶ Başla</div></a>`
-  :`<div class="card off" aria-disabled="true"><div class="em">🔒</div><b>${esc(y.ad)}</b><span>Şu an kapalı</span><div class="st">Öğretmen açınca kullanılabilir</div></div>`}).join("")+`</div>`}
-function goster(){const id=decodeURIComponent(location.hash.slice(1)),d=DERSLER.find(x=>x.id===id);d?yazililar(d):dersler();scrollTo(0,0)}
-geri.onclick=()=>{location.hash=""};
-addEventListener("hashchange",goster);goster();
+/* Her sınıfın kartında önce açık yazılılar (düğme), altında kapalı olanlar (kilitli; öğretmen girişiyle açılır) */
+function kart(d){
+ const AY=window.BTY_AYAR,og=AY&&AY.ogretmen(),L=YAZILILAR.map(y=>({y,h:d.hazir[y.id],ac:!AY||AY.acik(M,d.id,y.id)}));
+ const adr=y=>`dersler/${esc(d.id)}/${esc(y.id)}/`,A=L.filter(x=>x.h&&x.ac),K=L.filter(x=>!(x.h&&x.ac));
+ return `<section class="ders" id="d-${esc(d.id)}" data-sinif="${parseInt(d.ad,10)||5}"><h3>${esc(d.ad)}</h3><p>${esc(d.alt)}</p>`+
+  (A.length?A.map(x=>`<a class="yz ac" href="${adr(x.y)}"><span>${esc(x.y.ad)}</span>${gik("ileri")}</a>`).join(""):`<div class="bos">Şu an açık yazılı yok.</div>`)+
+  K.map(x=>x.h&&og?`<a class="yz off" href="${adr(x.y)}" title="Öğrencilere kapalı, sen açabilirsin"><span>${esc(x.y.ad)}</span>${gik("kilit")}</a>`
+   :`<div class="yz off" aria-disabled="true"><span>${esc(x.y.ad)}${x.h?"":" (yakında)"}</span>${gik("kilit")}</div>`).join("")+`</section>`}
+function goster(){ana.innerHTML=`<h2>Hangi yazılıya hazırlanıyorsun?</h2><div class="grid">`+DERSLER.map(kart).join("")+`</div>`}
+goster();
+/* Ders sayfasından dönünce telefonda o sınıfın kartı görünür */
+try{const k=document.getElementById("d-"+decodeURIComponent(location.hash.slice(1)));if(k&&innerWidth<700)k.scrollIntoView({block:"center"})}catch(e){}
 /* Açık/kapalı ayarı: önce son bilinen ayarla çiz, sunucudan gelince yeniden çiz */
 if(window.BTY_AYAR){BTY_AYAR.al().then(m=>{M=m;goster()})}
 /* ---------- Öğretmen paneli ---------- */
@@ -32,7 +33,7 @@ const ogr=document.getElementById("ogr");
 if(!window.BTY_AYAR||BTY_AYAR.paket())ogr.hidden=true;
 function modal(html){const m=document.createElement("div");m.id="omod";m.innerHTML=`<div class="okut">${html}</div>`;document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.remove()};return m}
 function sifre(){
- const m=modal(`<h3>🔑 Öğretmen girişi</h3><input id="osf" type="password" inputmode="numeric" autocomplete="off" placeholder="Şifre"><p class="oer" id="oer" hidden>Şifre yanlış.</p><div class="oal"><button class="btn" id="oip">Vazgeç</button><button class="btn ok" id="ogi">Giriş</button></div>`);
+ const m=modal(`<h3>Öğretmen girişi</h3><input id="osf" type="password" inputmode="numeric" autocomplete="off" placeholder="Şifre"><p class="oer" id="oer" hidden>Şifre yanlış.</p><div class="oal"><button class="btn" id="oip">Vazgeç</button><button class="btn ok" id="ogi">Giriş</button></div>`);
  const i=m.querySelector("#osf");i.focus();
  const dene=()=>{if(ohash("bty-ogretmen:"+i.value.trim())===OPWH){m.remove();panel()}else{m.querySelector("#oer").hidden=false;i.value="";i.focus()}};
  m.querySelector("#ogi").onclick=dene;i.onkeydown=e=>{if(e.key==="Enter")dene()};m.querySelector("#oip").onclick=()=>m.remove()}

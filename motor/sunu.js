@@ -589,7 +589,7 @@ function goster(Z,ctx){
  if(!document.getElementById("sunucss")){var st=document.createElement("style");st.id="sunucss";st.textContent=CSS;document.head.appendChild(st)}
  var V=ctx.veri,L=liste(V),x=L[ctx.i],K=V[x.ki],ic;
  var ilk=function(ki){for(var i=0;i<L.length;i++)if(L[i].ki===ki)return i;return 0};
- var ust='<div class="snk">'+V.map(function(k,ki){return '<button data-g="'+ilk(ki)+'" class="'+(ki===x.ki?"on":"")+'">'+(ki+1)+'. '+k.ad+'</button>'}).join("")+'<button class="kz">⚡ Kısa Özet</button></div>';
+ var ust='<div class="snk">'+V.map(function(k,ki){return '<button data-g="'+ilk(ki)+'" class="'+(ki===x.ki?"on":"")+'">'+(ki+1)+'. '+k.ad+'</button>'}).join("")+'<button class="kz">Kısa özet</button></div>';
  if(x.kapak){
   ic='<div class="snp kap"><div><span class="sne">KONU '+(x.ki+1)+'</span><h2><span class="y2">'+K.ad+'</span></h2></div>'+
    '<div class="snm">'+maskot(120,"cok")+'<div class="snb"><i>Merak et:</i> '+K.merak+'</div></div>'+

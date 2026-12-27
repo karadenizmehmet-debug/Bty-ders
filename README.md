@@ -42,7 +42,7 @@ Yazılı klasör adları: `1-donem-1-yazili`, `1-donem-2-yazili`, `2-donem-1-yaz
 
 ## Pekiştirme İstasyonu
 
-Ana ekrandaki **🎯 Pekiştirme İstasyonu** düğmesi (ve üstteki İstasyon sekmesi) öğrencinin konuyu anlaması için 7 etkinlik açar: Bilim Dedektifi, Doğru mu Yanlış mı, Test, Eşleştirme, Boşluk Doldurma, Sıralama, Klasik Sorular. Her etkinlikte en çok 3 yıldız kazanılır (%50 → 1, %75 → 2, %90 → 3); yıldızlar tarayıcıda saklanır. PDF yoktur.
+Başlangıç ekranındaki **Pekiştirme istasyonu** düğmesi (ve İstasyon sekmesi) öğrencinin konuyu anlaması için 7 etkinlik açar: Bilim Dedektifi, Doğru mu Yanlış mı, Test, Eşleştirme, Boşluk Doldurma, Sıralama, Klasik Sorular. Her etkinlikte en çok 3 yıldız kazanılır (%50 → 1, %75 → 2, %90 → 3); yıldızlar tarayıcıda saklanır. PDF yoktur.
 
 İçerik her yazılı klasöründeki `istasyon.js` dosyasındadır (`IST` nesnesi; alanlar `motor/istasyon.js` başında yazılıdır). Dosya yoksa düğme "henüz hazır değil" uyarısı verir. Yeni bir yazılı eklerken `veri.js` ile birlikte `istasyon.js` de yazılabilir.
 

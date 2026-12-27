@@ -18,24 +18,23 @@ const dize=t=>guvenli(JSON.stringify(t));
 
 /* ---------- düğme ve şifre penceresi ---------- */
 const st=document.createElement("style");
-st.textContent=`.pk{display:inline-block;margin-top:10px;border:1px solid #ffffff33;background:none;color:inherit;border-radius:20px;padding:6px 14px;font:inherit;font-size:12px;cursor:pointer}
-.pk:hover{background:#ffffff14}
-#pkw{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:50;padding:16px}
-#pkw .b{background:#1b1f3b;border:2px solid #ffffff26;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;width:min(420px,100%);color:#f3f4ff}
-#pkw .t{font-size:20px;font-weight:800}#pkw .a{font-size:14px;color:#c7c9e8;line-height:1.4}
-#pkw input{font-size:26px;letter-spacing:8px;text-align:center;padding:8px;border-radius:12px;border:2px solid #ffffff33;background:#262b52;color:#f3f4ff}
-#pkw .e{color:#ff6b9d;font-weight:700;font-size:14px}
-#pkw .r{display:flex;gap:10px;justify-content:flex-end}
-#pkw button{border:0;border-radius:30px;padding:10px 18px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#ff6b9d,#8a5cff);cursor:pointer}
-#pkw button.v{background:#ffffff1c}#pkw button:disabled{opacity:.5}`;
+st.textContent=`.pk{margin-left:14px;border:0;background:none;color:inherit;padding:10px 0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#pkw{position:fixed;inset:0;background:var(--orta);display:grid;place-items:center;z-index:50;padding:16px}
+#pkw .b{background:var(--card);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;width:min(420px,100%);color:var(--tx)}
+#pkw .t{font-size:20px;font-weight:600}#pkw .a{font-size:15px;color:var(--mut);line-height:1.45}
+#pkw input{font:500 24px var(--yz);text-align:center;padding:10px;border-radius:12px;border:1.5px solid var(--cz);background:var(--bg);color:var(--tx);width:100%}
+#pkw .e{color:var(--no);font-weight:600;font-size:15px}
+#pkw .r{display:flex;gap:8px;justify-content:flex-end}
+#pkw button{border:0;border-radius:12px;padding:12px 18px;font:600 16px var(--yz);color:var(--onac);background:var(--ac);cursor:pointer}
+#pkw button.v{background:var(--card2);color:var(--tx)}#pkw button:disabled{opacity:.45}`;
 document.head.appendChild(st);
 window.BTY_PAKET_INDIR=indir;
 const ft=document.querySelector("footer");
-if(ft&&typeof DERSLER!=="undefined"){const b=document.createElement("button");b.className="pk";b.textContent="⬇ HTML indir (internetsiz açmak için)";b.onclick=ac;ft.appendChild(document.createElement("br"));ft.appendChild(b)}
+if(ft&&typeof DERSLER!=="undefined"){const b=document.createElement("button");b.className="pk";b.textContent="İnternetsiz kullanmak için indir";b.onclick=ac;ft.appendChild(b)}
 
 function ac(){
  const w=document.createElement("div");w.id="pkw";
- w.innerHTML=`<div class="b"><div class="t">⬇ HTML olarak indir</div><div class="a">Tüm dersler tek bir dosyada iner. İnternet olmadan, dosyaya çift tıklayarak açılır.</div>
+ w.innerHTML=`<div class="b"><div class="t">İnternetsiz kullanmak için indir</div><div class="a">Tüm dersler tek bir dosyada iner. İnternet olmadan, dosyaya çift tıklayarak açılır.</div>
  <input type="password" inputmode="numeric" autocomplete="off" aria-label="Şifre" placeholder="Şifre"><div class="e" hidden>Şifre yanlış, tekrar deneyin.</div>
  <div class="r"><button class="v" data-k="0">Vazgeç</button><button data-k="1">İndir</button></div></div>`;
  document.body.appendChild(w);const i=w.querySelector("input"),e=w.querySelector(".e"),ok=w.querySelector('[data-k="1"]');setTimeout(()=>i.focus(),50);
